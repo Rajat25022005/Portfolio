@@ -16,7 +16,7 @@ export const SOCIAL_LINKS = [
 
 export const META = {
   name: 'Rajat Malik',
-  role: 'AI & ML Developer | Agentic Systems | Full-Stack',
+  role: 'AI / ML Engineer | Representation Learning · Reasoning Systems · Autonomous Intelligence',
   email: 'rajatmalik5039@gmail.com',
   phone: '+91-8168913012',
   location: 'Mohali, Punjab, India'

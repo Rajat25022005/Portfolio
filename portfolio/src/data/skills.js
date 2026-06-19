@@ -9,7 +9,7 @@ export const skills = [
     id: 'ai-ml',
     title: 'AI & Machine Learning',
     icon: 'fa-brain',
-    tags: ['PyTorch', 'TensorFlow', 'Transformers', 'LangChain', 'Ollama']
+    tags: ['PyTorch', 'TensorFlow', 'Transformers', 'LangChain', 'Ollama', 'MoE']
   },
   {
     id: 'backend',
@@ -27,6 +27,6 @@ export const skills = [
     id: 'tools',
     title: 'Tools & DevOps',
     icon: 'fa-screwdriver-wrench',
-    tags: ['Git', 'Docker', 'GCP', 'Linux', 'Vercel']
+    tags: ['Git', 'Docker', 'GCP', 'Linux', 'HuggingFace']
   }
 ];

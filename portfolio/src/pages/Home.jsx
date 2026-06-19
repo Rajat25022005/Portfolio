@@ -83,19 +83,19 @@ const Home = () => {
             <span>Agents</span><span>·</span>
             <span>LLMs</span><span>·</span>
             <span>RAG Systems</span><span>·</span>
-            <span>Full-Stack AI</span><span>·</span>
-            <span>Model Fine-Tuning</span><span>·</span>
+            <span>Representation Learning</span><span>·</span>
+            <span>Reasoning Systems</span><span>·</span>
             <span>Computer Vision</span><span>·</span>
-            <span>MLOps</span><span>·</span>
+            <span>MoE Architectures</span><span>·</span>
           </div>
           <div className="flex gap-[3rem]">
             <span>Agents</span><span>·</span>
             <span>LLMs</span><span>·</span>
             <span>RAG Systems</span><span>·</span>
-            <span>Full-Stack AI</span><span>·</span>
-            <span>Model Fine-Tuning</span><span>·</span>
+            <span>Representation Learning</span><span>·</span>
+            <span>Reasoning Systems</span><span>·</span>
             <span>Computer Vision</span><span>·</span>
-            <span>MLOps</span><span>·</span>
+            <span>MoE Architectures</span><span>·</span>
           </div>
         </motion.div>
       </div>
@@ -103,7 +103,7 @@ const Home = () => {
       {/* HERO */}
       <section className="pt-[5rem] px-[2.5rem] pb-[4rem] border-b border-border max-md:pt-[3rem] max-md:px-[1.2rem] max-md:pb-[2.5rem]">
         <div className="text-[0.75rem] tracking-[0.15em] uppercase opacity-70 mb-[2.5rem] flex items-center gap-[0.6rem] before:content-[''] before:inline-block before:w-[18px] before:h-[1px] before:bg-current">
-          AI Engineer · Researcher
+          AI / ML Engineer · Researcher
         </div>
         <h1 className="font-display text-[clamp(3rem,8vw,7rem)] font-extrabold leading-[0.93] tracking-[-0.04em] mb-[2.5rem] max-w-[900px] max-md:text-[clamp(2.5rem,10vw,4rem)]">
           I architect bold<br/>systems & <em className="italic font-[Georgia,serif] font-normal">clean</em><br/>code.
@@ -129,7 +129,7 @@ const Home = () => {
           </p>
           <div className="flex gap-[3rem] mt-[2rem]">
             <div>
-              <div className="text-[2.5rem] font-extrabold tracking-[-0.04em]">15+</div>
+              <div className="text-[2.5rem] font-extrabold tracking-[-0.04em]">20+</div>
               <div className="text-[0.75rem] tracking-[0.08em] uppercase opacity-70 mt-[0.2rem]">Open Source Projects</div>
             </div>
             <div>

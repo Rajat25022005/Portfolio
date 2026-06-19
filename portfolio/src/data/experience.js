@@ -18,9 +18,11 @@ export const experience = [
     period: '2023 – Present',
     type: 'research',
     bullets: [
-      'Authored the think-in-silence architecture, a novel latent reasoning LM utilizing JEPA-like principles.',
+      'Authored the think-in-silence architecture — a latent reasoning LM using JEPA-like principles. Published model checkpoint on HuggingFace.',
+      'Built ONEIROS, a continuously reasoning AI that thinks when idle and develops understanding from experience.',
+      'Developed Agent-Kit: 66+ modular skills across 16 domains for autonomous AI agents.',
       'Developed open-source multi-agent systems and RAG implementations using Neo4j and Qdrant.',
-      'Continuously exploring state-of-the-art vision-language models and agentic frameworks.'
+      'Continuously exploring state-of-the-art vision-language models, MoE architectures, and agentic frameworks.'
     ]
   },
   {

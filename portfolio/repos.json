@@ -1,12 +1,84 @@
 [
   {
+    "id": 1269937797,
+    "name": "Agent-Kit",
+    "description": "A curated, open collection of 66+ modular skills across 16 domains — plug-and-play capabilities for autonomous AI agents.",
+    "html_url": "https://github.com/Rajat25022005/Agent-Kit",
+    "language": "TeX",
+    "updated_at": "2026-06-15T08:35:18Z",
+    "stargazers_count": 0
+  },
+  {
+    "id": 1265376885,
+    "name": "prompt-guard-v1",
+    "description": null,
+    "html_url": "https://github.com/Rajat25022005/prompt-guard-v1",
+    "language": "Python",
+    "updated_at": "2026-06-10T18:44:10Z",
+    "stargazers_count": 0
+  },
+  {
+    "id": 1239160463,
+    "name": "hybrid-moe-7b",
+    "description": null,
+    "html_url": "https://github.com/Rajat25022005/hybrid-moe-7b",
+    "language": "Python",
+    "updated_at": "2026-05-15T13:06:37Z",
+    "stargazers_count": 0
+  },
+  {
     "id": 1164569477,
     "name": "think-in-silence",
     "description": "A model that reasons in pure latent space — no tokens, no chain-of-thought labels, no reinforcement learning.",
     "html_url": "https://github.com/Rajat25022005/think-in-silence",
     "language": "Python",
-    "updated_at": "2026-04-18T18:23:55Z",
+    "updated_at": "2026-05-13T14:09:50Z",
     "stargazers_count": 2
+  },
+  {
+    "id": 1230327801,
+    "name": "Companion",
+    "description": null,
+    "html_url": "https://github.com/Rajat25022005/Companion",
+    "language": "Python",
+    "updated_at": "2026-05-09T23:02:57Z",
+    "stargazers_count": 0
+  },
+  {
+    "id": 1220423855,
+    "name": "ONEIROS",
+    "description": "A continuously reasoning AI architecture that thinks when idle, remembers across sessions, and develops understanding from experience",
+    "html_url": "https://github.com/Rajat25022005/ONEIROS",
+    "language": "Python",
+    "updated_at": "2026-05-02T11:29:58Z",
+    "stargazers_count": 0
+  },
+  {
+    "id": 1117302556,
+    "name": "Nexus-chat",
+    "description": "An Agentic Workplace Chat Application where AI retains team context. Features secure RAG pipelines, sub-second latency messaging, and strict data isolation per room. Built with MERN, LangChain, and Vector Search.",
+    "html_url": "https://github.com/Rajat25022005/Nexus-chat",
+    "language": "TypeScript",
+    "updated_at": "2026-04-26T14:41:29Z",
+    "stargazers_count": 2
+  },
+  {
+    "id": 1212591403,
+    "name": "Visual-Deep-Research",
+    "description": "Multimodal autonomous research agent that extracts knowledge from both web articles and the charts, diagrams, and paper figures inside them — fusing text + visual findings into a Neo4j knowledge graph via LLaVA + OCR.",
+    "html_url": "https://github.com/Rajat25022005/Visual-Deep-Research",
+    "language": "Python",
+    "updated_at": "2026-04-23T09:39:43Z",
+    "stargazers_count": 1
+  },
+  {
+    "id": 1215089417,
+    "name": "Silent-Bridge",
+    "description": "A model that reasons bidirectionally in latent space — forward from the question, backward from the answer, meeting at a learned proof midpoint. Training-only backward pass, zero inference overhead.",
+    "html_url": "https://github.com/Rajat25022005/Silent-Bridge",
+    "language": "Python",
+    "updated_at": "2026-04-23T08:44:30Z",
+    "stargazers_count": 0
   },
   {
     "id": 1212728872,
@@ -14,17 +86,8 @@
     "description": "TensorAI is an autonomous business intelligence platform powered by multi-agent reasoning and graph-augmented memory. Connect your documents, emails, and databases — get an AI that doesn't just answer questions but understands how your organization's knowledge evolves over time. Local-first, privacy-preserving, no black boxes.",
     "html_url": "https://github.com/Rajat25022005/Tensor-AI",
     "language": "Python",
-    "updated_at": "2026-04-18T09:48:27Z",
-    "stargazers_count": 0
-  },
-  {
-    "id": 1212591403,
-    "name": "Visual-Deep-Research",
-    "description": "Multimodal autonomous research agent that extracts knowledge from both web articles and the charts, diagrams, and paper figures inside them — fusing text + visual findings into a Neo4j knowledge graph via LLaVA + OCR.",
-    "html_url": "https://github.com/Rajat25022005/Visual-Deep-Research",
-    "language": null,
-    "updated_at": "2026-04-16T14:30:50Z",
-    "stargazers_count": 0
+    "updated_at": "2026-04-20T22:01:17Z",
+    "stargazers_count": 1
   },
   {
     "id": 1001355434,
@@ -32,7 +95,7 @@
     "description": null,
     "html_url": "https://github.com/Rajat25022005/Rajat25022005",
     "language": "HTML",
-    "updated_at": "2026-04-14T13:11:15Z",
+    "updated_at": "2026-04-20T21:40:20Z",
     "stargazers_count": 1
   },
   {
@@ -52,15 +115,6 @@
     "language": "Python",
     "updated_at": "2026-04-12T10:10:38Z",
     "stargazers_count": 7
-  },
-  {
-    "id": 1117302556,
-    "name": "Nexus-chat",
-    "description": "An Agentic Workplace Chat Application where AI retains team context. Features secure RAG pipelines, sub-second latency messaging, and strict data isolation per room. Built with MERN, LangChain, and Vector Search.",
-    "html_url": "https://github.com/Rajat25022005/Nexus-chat",
-    "language": "TypeScript",
-    "updated_at": "2026-03-24T08:37:48Z",
-    "stargazers_count": 2
   },
   {
     "id": 1086926814,
