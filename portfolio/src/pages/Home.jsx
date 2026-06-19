@@ -39,11 +39,11 @@ const Home = () => {
             <motion.div
               initial={{ opacity: 0, y: 20, scale: 0.8 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ 
-                opacity: 0, 
-                scale: 15, 
+              exit={{
+                opacity: 0,
+                scale: 15,
                 filter: "blur(20px)",
-                transition: { duration: 1.2, ease: [0.76, 0, 0.24, 1] } 
+                transition: { duration: 1.2, ease: [0.76, 0, 0.24, 1] }
               }}
               className="flex flex-col items-center gap-6"
             >
@@ -72,7 +72,7 @@ const Home = () => {
 
       {/* TICKER */}
       <div className="border-b border-border overflow-hidden py-[0.7rem]">
-        <motion.div 
+        <motion.div
           animate={{ x: ["0%", "-50%"] }}
           transition={{ repeat: Infinity, ease: "linear", duration: 22 }}
           style={{ willChange: "transform" }}
@@ -106,7 +106,7 @@ const Home = () => {
           AI / ML Engineer · Researcher
         </div>
         <h1 className="font-display text-[clamp(3rem,8vw,7rem)] font-extrabold leading-[0.93] tracking-[-0.04em] mb-[2.5rem] max-w-[900px] max-md:text-[clamp(2.5rem,10vw,4rem)]">
-          I architect bold<br/>systems & <em className="italic font-[Georgia,serif] font-normal">clean</em><br/>code.
+          I architect bold<br />systems & <em className="italic font-[Georgia,serif] font-normal">clean</em><br />code.
         </h1>
         <div className="flex justify-between items-end flex-wrap gap-[1rem]">
           <p className="text-[0.95rem] leading-[1.7] opacity-65 max-w-[340px]">
@@ -122,7 +122,7 @@ const Home = () => {
       <div id="about" className="grid grid-cols-2 border-b border-border max-md:grid-cols-1">
         <div className="p-[3rem_2.5rem] border-r border-border max-md:border-r-0 max-md:border-b">
           <h2 className="text-[1.8rem] font-bold tracking-[-0.03em] mb-[1rem]">
-            Latent reasoning.<br/>Autonomous agents.
+            Latent reasoning.<br />Autonomous agents.
           </h2>
           <p className="text-[0.9rem] leading-[1.75] opacity-80 max-w-[400px]">
             Focused on building systems that don't just generate text, but reason through complex environments. From spatio-temporal video graph reasoning to pure latent space models.
@@ -140,7 +140,7 @@ const Home = () => {
         </div>
         <div className="p-[3rem_2.5rem]">
           <h2 className="text-[1.8rem] font-bold tracking-[-0.03em] mb-[1rem]">
-            Average<br/>isn't my thing.
+            Average<br />isn't my thing.
           </h2>
           <p className="text-[0.9rem] leading-[1.75] opacity-60 max-w-[400px]">
             I take on a limited number of research projects each quarter to give every architecture the attention it deserves. If you're ready to invest in intelligence that works, let's talk.
@@ -167,11 +167,11 @@ const Home = () => {
             'frontend': 'fullstack'
           };
           const filter = filterMap[skill.id] || 'all';
-          
+
           return (
-            <Link 
+            <Link
               to="/expertise"
-              key={skill.id} 
+              key={skill.id}
               className={`p-[2rem_2rem_2.5rem] border-r border-border cursor-pointer transition-colors duration-200 hover:bg-cardBg group ${index === 3 ? 'border-r-0' : ''} max-md:border-r-0 max-md:border-b max-md:last:border-b-0`}
             >
               <div className="text-[0.7rem] opacity-60 tracking-[0.1em] mb-[1.5rem]">0{index + 1}</div>
@@ -198,14 +198,14 @@ const Home = () => {
             'rgba(136,135,128,.18)'
           ];
           const gradient = `linear-gradient(135deg, ${colors[idx % 4]}, rgba(0,0,0,0))`;
-          
+
           return (
-            <Link 
-              to="/projects" 
-              key={project.id} 
+            <Link
+              to="/projects"
+              key={project.id}
               className={`aspect-[4/3] bg-cardBg border-b border-border relative cursor-pointer overflow-hidden group ${idx % 2 === 0 ? 'border-r max-md:border-r-0' : ''} ${idx >= 2 ? 'border-b-0 max-md:border-b' : ''} max-md:last:border-b-0`}
             >
-              <div 
+              <div
                 className="w-full h-full flex items-center justify-center flex-col gap-[0.8rem] transition-transform duration-400 group-hover:scale-105"
                 style={{ background: gradient }}
               >
@@ -250,7 +250,7 @@ const Home = () => {
       {/* CTA */}
       <section className="p-[6rem_2.5rem] text-center border-b border-border">
         <div className="text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold tracking-[-0.04em] leading-[0.95] mb-[2.5rem]">
-          Let's work<br/><em className="italic font-[Georgia,serif] font-normal">together</em>
+          Let's work<br /><em className="italic font-[Georgia,serif] font-normal">together</em>
         </div>
         <p className="text-[0.95rem] opacity-80 mb-[2.5rem] max-w-[360px] mx-auto leading-[1.7]">
           Work with me if average isn't your thing. Complex architecture, autonomous agent, or just feel like chatting?

@@ -31,7 +31,7 @@ const Projects = () => {
     <div className="min-h-screen">
       <div className="px-[2.5rem] pt-[5rem] pb-[4rem] border-b border-border max-md:px-[1.2rem] max-md:pt-[3rem]">
         <h1 className="font-display text-[clamp(3rem,8vw,7rem)] font-extrabold leading-[0.93] tracking-[-0.04em] mb-[1.5rem]">
-          Selected<br/><em className="italic font-[Georgia,serif] font-normal">Works</em>
+          Selected<br /><em className="italic font-[Georgia,serif] font-normal">Works</em>
         </h1>
         <p className="text-[0.95rem] leading-[1.7] opacity-80 max-w-[400px]">
           Index of selected works, experiments, and research architectures.
@@ -43,11 +43,10 @@ const Projects = () => {
           <button
             key={filter.id}
             onClick={() => setActiveFilter(filter.id)}
-            className={`px-[1.5rem] py-[0.6rem] text-[0.75rem] font-bold uppercase tracking-[0.08em] rounded-full border border-border transition-all duration-200 ${
-              activeFilter === filter.id
+            className={`px-[1.5rem] py-[0.6rem] text-[0.75rem] font-bold uppercase tracking-[0.08em] rounded-full border border-border transition-all duration-200 ${activeFilter === filter.id
                 ? 'bg-fg text-bg'
                 : 'bg-transparent hover:bg-cardBg'
-            }`}
+              }`}
           >
             {filter.label}
           </button>
@@ -75,7 +74,7 @@ const Projects = () => {
                 transition={{ duration: 0.4 }}
                 className={`aspect-[4/3] bg-cardBg border-b border-border relative overflow-hidden group ${idx % 2 === 0 ? 'border-r max-md:border-r-0' : ''}`}
               >
-                <div 
+                <div
                   className="w-full h-full flex items-center justify-center flex-col gap-[0.8rem] transition-transform duration-400 group-hover:scale-105"
                   style={{ background: gradient }}
                 >

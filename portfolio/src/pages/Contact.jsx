@@ -26,13 +26,13 @@ const Contact = () => {
   return (
     <div className="min-h-screen border-b border-border">
       <div className="grid grid-cols-2 max-md:grid-cols-1">
-        
+
         {/* Left: Info */}
         <div className="p-[5rem_2.5rem] border-r border-border max-md:border-r-0 max-md:border-b max-md:p-[3rem_1.2rem]">
           <h1 className="font-display text-[clamp(3rem,8vw,7rem)] font-extrabold leading-[0.93] tracking-[-0.04em] mb-[4rem]">
-            Say<br/><em className="italic font-[Georgia,serif] font-normal">hello.</em>
+            Say<br /><em className="italic font-[Georgia,serif] font-normal">hello.</em>
           </h1>
-          
+
           <div className="flex flex-col gap-[2.5rem]">
             <div>
               <p className="text-[0.75rem] tracking-[0.1em] uppercase opacity-70 mb-[0.5rem]">Email</p>
@@ -61,26 +61,26 @@ const Contact = () => {
         <div className="p-[5rem_2.5rem] max-md:p-[3rem_1.2rem] bg-cardBg">
           <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-[2.5rem]">
             <div className="relative border-b border-border">
-              <input 
-                type="text" 
-                name="name" 
+              <input
+                type="text"
+                name="name"
                 required
                 placeholder="What's your name?"
                 className="w-full bg-transparent py-[1rem] text-[1.2rem] font-display font-bold focus:outline-none placeholder:opacity-30"
               />
             </div>
             <div className="relative border-b border-border">
-              <input 
-                type="email" 
-                name="email" 
+              <input
+                type="email"
+                name="email"
                 required
                 placeholder="Your email address"
                 className="w-full bg-transparent py-[1rem] text-[1.2rem] font-display font-bold focus:outline-none placeholder:opacity-30"
               />
             </div>
             <div className="relative border-b border-border">
-              <textarea 
-                name="message" 
+              <textarea
+                name="message"
                 rows="4"
                 required
                 placeholder="Tell us about your project"
@@ -94,8 +94,8 @@ const Contact = () => {
               </p>
             )}
 
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               disabled={status.loading}
               className="mt-[1rem] inline-flex self-start items-center gap-[0.6rem] bg-fg text-bg font-display text-[0.85rem] font-bold tracking-[0.04em] p-[0.9rem_2.2rem] rounded-full border-none cursor-pointer transition-all duration-200 hover:opacity-85 hover:scale-105 after:content-['→'] disabled:opacity-50"
             >

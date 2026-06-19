@@ -40,7 +40,7 @@ const Navbar = () => {
         <Link to="/contact" className="hover:opacity-100 transition-opacity">Contact</Link>
       </div>
       <div className="flex items-center gap-[1.5rem]">
-        <button 
+        <button
           onClick={toggleTheme}
           className="bg-transparent border border-border text-fg font-display text-[0.75rem] tracking-[0.08em] uppercase py-[0.45rem] px-[1rem] cursor-pointer rounded-full transition-all duration-200 hover:bg-fg hover:text-bg"
         >

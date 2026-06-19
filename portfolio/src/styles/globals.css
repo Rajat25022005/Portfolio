@@ -21,7 +21,8 @@
     --card-bg: rgba(10, 10, 10, 0.04);
   }
 
-  html, body {
+  html,
+  body {
     background: var(--bg);
     color: var(--fg);
     font-family: 'Syne', sans-serif;
