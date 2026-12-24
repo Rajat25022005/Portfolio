@@ -218,7 +218,7 @@ const Home = () => {
               </div>
               <div className="absolute bottom-[1.5rem] left-[1.5rem] right-[1.5rem] flex justify-between items-end">
                 <div className="text-[0.9rem] font-semibold">{project.title}</div>
-                <div className="text-[0.75rem] opacity-40">2024</div>
+                <div className="text-[0.75rem] opacity-40">2026</div>
               </div>
             </Link>
           );

@@ -3,26 +3,26 @@ export const experience = [
     id: 'edshodh',
     role: 'Python Developer Intern',
     company: 'EDSHODH LLP',
-    period: 'May 2024 – Jul 2024',
+    period: 'Jun 2025 – Dec 2025',
     type: 'work',
     bullets: [
-      'Developed and optimized Python-based backend services for educational technology products.',
-      'Collaborated with cross-functional teams to integrate new features and resolve bugs.',
-      'Participated in code reviews and adopted best practices for software development.'
+      'Owned an internal process automation pipeline built with LangChain, taking workflows from design through evaluation and production rollout.',
+      'Built and deployed an automated email reply service exposed as an MCP (Model Context Protocol) server so external tools and AI agents can invoke mail actions reliably.',
+      'Developed secure Flask REST APIs serving local LLMs 100% on-device, integrating OAuth 2.0 authentication and structured request audit logging for sensitive client data.',
+      'Optimized local Python LLM inference with GGUF quantization and Ollama, cutting response latency by 80% (2.0 s to 400 ms).'
     ]
   },
   {
     id: 'research',
-    role: 'Independent ML Researcher',
-    company: 'Self-Directed',
-    period: '2023 – Present',
+    role: 'Independent AI Systems & ML Builder',
+    company: 'Open Source',
+    period: '2024 – Present',
     type: 'research',
     bullets: [
-      'Authored the think-in-silence architecture — a latent reasoning LM using JEPA-like principles. Published model checkpoint on HuggingFace.',
-      'Built ONEIROS, a continuously reasoning AI that thinks when idle and develops understanding from experience.',
-      'Developed Agent-Kit: 66+ modular skills across 16 domains for autonomous AI agents.',
-      'Developed open-source multi-agent systems and RAG implementations using Neo4j and Qdrant.',
-      'Continuously exploring state-of-the-art vision-language models, MoE architectures, and agentic frameworks.'
+      'Built Nexus Workplace AI (live at nexusainow.online) — a 6-microservice multi-tenant AI platform with Hybrid RAG, multi-model routing, and a GAAP double-entry billing ledger.',
+      'Built Companion (19-crate Rust autonomous agent runtime with MCP JSON-RPC 2.0, HITL approval gates, and SHA-256 audit logs) and nexus-mail (multi-tenant Go AI email agent with PostgreSQL RLS).',
+      'Authored the think-in-silence latent reasoning architecture and published the wiki-multihop-qa-500k dataset (17.6K+ downloads) and model checkpoint on HuggingFace.',
+      'Built CodeMind (Neo4j + Qdrant + LangGraph codebase memory engine) and Prompt Guard v1 (mDeBERTa-v3 prompt-injection training & ONNX export pipeline).'
     ]
   },
   {
@@ -32,9 +32,9 @@ export const experience = [
     period: '2023 – 2027',
     type: 'work',
     bullets: [
-      'Current CGPA: 7.6',
-      'Focusing on artificial intelligence, machine learning, and advanced software engineering.',
-      'Active participant in coding hackathons and technical clubs.'
+      'Current CGPA: 7.62 / 10.0 (Class XII: 81%, Class X: 82%).',
+      'Core Coursework: DBMS, Data Structures & Algorithms, Computer Networks, Operating Systems.',
+      'Focused on production AI agent systems, distributed backends, and applied ML.'
     ]
   }
 ];
