@@ -43,8 +43,8 @@ const Projects = () => {
     >
       <div className="max-w-[1160px] mx-auto px-6 md:px-10">
         <div className="mb-12">
-          <h1 className="font-display text-[clamp(2.6rem,6vw,4.75rem)] font-extrabold leading-[1.02] tracking-[-0.04em] mb-4">
-            Selected <span className="font-serif italic font-normal opacity-90">Works</span>
+          <h1 className="font-display text-[clamp(2.5rem,5.5vw,4.3rem)] font-bold leading-[1.03] tracking-[-0.04em] mb-4">
+            Selected <span className="text-fg2">Works</span>
           </h1>
           <p className="text-[1rem] leading-[1.7] text-fg2 max-w-[54ch]">
             Production multi-tenant platforms, autonomous AI agents, and open-source research with code and verification suites on GitHub.

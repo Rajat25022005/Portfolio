@@ -5,6 +5,7 @@ import { skills } from '../data/skills';
 import { experience } from '../data/experience';
 import { META } from '../data/constants';
 import HeroShaderCanvas from '../components/HeroShaderCanvas';
+import HeroLogoOrb from '../components/HeroLogoOrb';
 import LiquidGlassButton from '../components/LiquidGlassButton';
 
 const VERIFIED_STATS = [
@@ -44,49 +45,60 @@ const Home = () => {
       <section className="relative min-h-[94svh] flex flex-col justify-between overflow-hidden">
         <HeroShaderCanvas paused={shaderPaused} />
 
-        <div className="relative z-10 max-w-[1160px] w-full mx-auto px-6 md:px-10 pt-36 md:pt-44 pb-20 flex-1 flex flex-col justify-between gap-12">
-          <div className="max-w-[820px]">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display text-[clamp(2.85rem,6.8vw,5.6rem)] font-extrabold leading-[1.01] tracking-[-0.04em] mb-7"
-            >
-              AI systems built to{' '}
-              <span className="font-serif italic font-normal opacity-90">hold up</span>{' '}
-              in production.
-            </motion.h1>
+        <div className="relative z-10 max-w-[1160px] w-full mx-auto px-6 md:px-10 pt-32 md:pt-40 pb-20 flex-1 flex flex-col justify-between gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] items-center gap-12 my-auto">
+            <div className="max-w-[740px]">
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+                className="font-display text-[clamp(2.75rem,6vw,5.15rem)] font-bold leading-[1.03] tracking-[-0.04em] mb-6"
+              >
+                AI systems built to{' '}
+                <span className="text-fg2">hold up</span>{' '}
+                in production.
+              </motion.h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[1.06rem] md:text-[1.12rem] leading-[1.7] text-fg2 max-w-[58ch] mb-10"
-            >
-              Final-year CS (AI &amp; ML) engineer building multi-tenant AI agents, double-entry billing ledgers, and OAuth / MCP integrations in Python, Go, Rust, and TypeScript—verified end to end before production.
-            </motion.p>
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="text-[1.05rem] md:text-[1.1rem] leading-[1.7] text-fg2 max-w-[54ch] mb-9"
+              >
+                Final-year CS (AI &amp; ML) engineer building multi-tenant AI agents, double-entry billing ledgers, and OAuth / MCP integrations in Python, Go, Rust, and TypeScript—verified end to end before production.
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.48, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                className="flex flex-wrap items-center gap-3.5"
+              >
+                <LiquidGlassButton to="/projects" variant="primary" size="lg">
+                  <span>Explore work</span>
+                  <span aria-hidden="true">→</span>
+                </LiquidGlassButton>
+
+                <LiquidGlassButton
+                  href={META.liveApp}
+                  target="_blank"
+                  rel="noreferrer"
+                  variant="glass"
+                  size="lg"
+                >
+                  <span>Live: Nexus AI</span>
+                  <span aria-hidden="true">↗</span>
+                </LiquidGlassButton>
+              </motion.div>
+            </div>
 
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.48, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-wrap items-center gap-3.5"
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.55, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-center justify-center"
             >
-              <LiquidGlassButton to="/projects" variant="primary" size="lg">
-                <span>Explore work</span>
-                <span aria-hidden="true">→</span>
-              </LiquidGlassButton>
-
-              <LiquidGlassButton
-                href={META.liveApp}
-                target="_blank"
-                rel="noreferrer"
-                variant="glass"
-                size="lg"
-              >
-                <span>Live: Nexus AI</span>
-                <span aria-hidden="true">↗</span>
-              </LiquidGlassButton>
+              <HeroLogoOrb paused={shaderPaused} />
             </motion.div>
           </div>
 
@@ -95,7 +107,7 @@ const Home = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.55, delay: 0.24 }}
-            className="pt-7 border-t border-border/80 flex items-end justify-between gap-8 flex-wrap"
+            className="pt-7 border-t border-border flex items-end justify-between gap-8 flex-wrap"
           >
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-10 gap-y-5 flex-1 max-w-[780px]">
               {VERIFIED_STATS.map((stat) => (
@@ -245,10 +257,10 @@ const Home = () => {
                       {item.period}
                     </span>
                   </div>
-                  <div className="text-[0.9rem] font-medium text-fg/80 mb-5">{item.company}</div>
+                  <div className="text-[0.9rem] font-medium text-fg mb-5">{item.company}</div>
                   <ul className="space-y-3 text-[0.9rem] leading-[1.65] text-fg2">
                     {item.bullets.map((b) => (
-                      <li key={b} className="pl-4 relative before:content-['•'] before:absolute before:left-0 before:text-fg/50">
+                      <li key={b} className="pl-4 relative before:content-['•'] before:absolute before:left-0 before:text-fg2">
                         {b}
                       </li>
                     ))}
@@ -256,7 +268,7 @@ const Home = () => {
                 </div>
 
                 {item.id === 'education' && (
-                  <div className="pt-5 border-t border-border/70 flex flex-wrap gap-2">
+                  <div className="pt-5 border-t border-borderSubtle flex flex-wrap gap-2">
                     {skills[0].tags.map((lang) => (
                       <span
                         key={lang}
@@ -277,9 +289,8 @@ const Home = () => {
       <section className="py-24 md:py-32">
         <div className="max-w-[1160px] mx-auto px-6 md:px-10">
           <div className="glass-card rounded-[2rem] px-8 py-16 md:py-20 text-center">
-            <h2 className="font-display text-[clamp(2.1rem,5vw,3.9rem)] font-extrabold tracking-[-0.04em] leading-[1.04] mb-5">
-              Let&apos;s build something{' '}
-              <span className="font-serif italic font-normal opacity-90">reliable</span>.
+            <h2 className="font-display text-[clamp(2.1rem,5vw,3.6rem)] font-bold tracking-[-0.04em] leading-[1.06] mb-5">
+              Let&apos;s build something <span className="text-fg2">reliable</span>.
             </h2>
             <p className="text-[0.98rem] text-fg2 max-w-[46ch] mx-auto leading-[1.7] mb-9">
               Available for 6-month Forward Deployed, AI Systems, or Backend internships starting Jan 2027 in Bengaluru and client sites.

@@ -20,9 +20,9 @@ const Navbar = () => {
           <Link
             to="/"
             onClick={() => setMobileOpen(false)}
-            className="font-display text-[0.98rem] font-bold tracking-[-0.02em] px-2 py-1 hover:opacity-80 transition-opacity whitespace-nowrap"
+            className="font-display text-[0.96rem] font-semibold tracking-[-0.025em] px-2 py-1 hover:opacity-80 transition-opacity whitespace-nowrap"
           >
-            Rajat <span className="font-serif italic font-normal text-[1.15rem]">Malik</span>
+            Rajat <span className="text-fg2 font-normal">Malik</span>
           </Link>
 
           <div className="flex items-center gap-1 max-md:hidden">

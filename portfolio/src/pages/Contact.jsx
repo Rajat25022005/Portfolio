@@ -41,8 +41,8 @@ const Contact = () => {
       <div className="max-w-[1160px] mx-auto px-6 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
           <div className="py-4">
-            <h1 className="font-display text-[clamp(2.6rem,6vw,4.75rem)] font-extrabold leading-[1.02] tracking-[-0.04em] mb-6">
-              Say <span className="font-serif italic font-normal opacity-90">hello</span>.
+            <h1 className="font-display text-[clamp(2.5rem,5.5vw,4.3rem)] font-bold leading-[1.03] tracking-[-0.04em] mb-6">
+              Say <span className="text-fg2">hello</span>.
             </h1>
             <p className="text-[1rem] text-fg2 leading-[1.7] max-w-[44ch] mb-10">
               Reach out about 2027 internships, Forward Deployed or AI systems engineering roles, or open-source collaboration.
@@ -106,7 +106,7 @@ const Contact = () => {
                   autoComplete="name"
                   enterKeyHint="next"
                   placeholder="Your name"
-                  className="w-full min-h-[48px] rounded-2xl bg-bg/50 border border-border px-4 py-2.5 text-[1rem] focus:border-accent transition-colors placeholder:text-fg2/50"
+                  className="w-full min-h-[48px] rounded-2xl bg-inputBg border border-border px-4 py-2.5 text-[1rem] focus:border-fg transition-colors"
                 />
               </div>
 
@@ -127,7 +127,7 @@ const Contact = () => {
                   spellCheck={false}
                   enterKeyHint="next"
                   placeholder="you@company.com"
-                  className="w-full min-h-[48px] rounded-2xl bg-bg/50 border border-border px-4 py-2.5 text-[1rem] focus:border-accent transition-colors placeholder:text-fg2/50"
+                  className="w-full min-h-[48px] rounded-2xl bg-inputBg border border-border px-4 py-2.5 text-[1rem] focus:border-fg transition-colors"
                 />
               </div>
 
@@ -143,7 +143,7 @@ const Contact = () => {
                   onChange={(e) => setMessage(e.target.value)}
                   required
                   placeholder="Role, project, or question..."
-                  className="w-full min-h-[120px] rounded-2xl bg-bg/50 border border-border px-4 py-3 text-[1rem] focus:border-accent transition-colors placeholder:text-fg2/50 resize-y"
+                  className="w-full min-h-[120px] rounded-2xl bg-inputBg border border-border px-4 py-3 text-[1rem] focus:border-fg transition-colors resize-y"
                 />
               </div>
 
