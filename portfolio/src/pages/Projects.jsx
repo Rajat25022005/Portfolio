@@ -11,6 +11,13 @@ const filters = [
   { id: 'research', label: 'Research' },
 ];
 
+const PROJECT_THEMES = [
+  { wash: 'rgba(83, 74, 183, 0.22)', dot: '#7c74d6' },   // Indigo
+  { wash: 'rgba(29, 158, 117, 0.20)', dot: '#2bbd8e' },  // Emerald
+  { wash: 'rgba(216, 90, 48, 0.20)', dot: '#e4744e' },   // Terracotta
+  { wash: 'rgba(136, 135, 128, 0.20)', dot: '#a8a69e' }, // Warm Stone
+];
+
 const Projects = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const activeFilter = searchParams.get('filter') || 'all';
@@ -37,7 +44,7 @@ const Projects = () => {
       <div className="max-w-[1160px] mx-auto px-6 md:px-10">
         <div className="mb-12">
           <h1 className="font-display text-[clamp(2.6rem,6vw,4.75rem)] font-extrabold leading-[1.02] tracking-[-0.04em] mb-4">
-            Selected <span className="font-serif italic font-normal text-accent">Works</span>
+            Selected <span className="font-serif italic font-normal opacity-90">Works</span>
           </h1>
           <p className="text-[1rem] leading-[1.7] text-fg2 max-w-[54ch]">
             Production multi-tenant platforms, autonomous AI agents, and open-source research with code and verification suites on GitHub.
@@ -77,69 +84,80 @@ const Projects = () => {
 
         <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
-              <motion.article
-                key={project.id}
-                layout
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                className="glass-card rounded-3xl p-8 flex flex-col justify-between gap-6"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <span className="font-mono text-[0.72rem] tracking-[0.1em] uppercase text-fg2">
-                      {project.category}
-                    </span>
-                    <div className="flex items-center gap-2">
-                      {project.links.live && (
-                        <LiquidGlassButton
-                          href={project.links.live}
-                          target="_blank"
-                          rel="noreferrer"
-                          variant="primary"
-                          size="sm"
-                        >
-                          <span>Live</span>
-                          <span aria-hidden="true">↗</span>
-                        </LiquidGlassButton>
-                      )}
-                      {project.links.github && (
-                        <LiquidGlassButton
-                          href={project.links.github}
-                          target="_blank"
-                          rel="noreferrer"
-                          variant="glass"
-                          size="sm"
-                        >
-                          <span>Code</span>
-                          <span aria-hidden="true">↗</span>
-                        </LiquidGlassButton>
-                      )}
+            {filteredProjects.map((project, idx) => {
+              const palette = PROJECT_THEMES[idx % PROJECT_THEMES.length];
+              return (
+                <motion.article
+                  key={project.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  style={{
+                    backgroundImage: `linear-gradient(135deg, ${palette.wash} 0%, rgba(0, 0, 0, 0) 68%)`,
+                  }}
+                  className="glass-card rounded-3xl p-8 flex flex-col justify-between gap-6"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <span className="inline-flex items-center gap-2 font-mono text-[0.72rem] tracking-[0.1em] uppercase text-fg2">
+                        <span
+                          aria-hidden="true"
+                          className="w-2 h-2 rounded-full"
+                          style={{ backgroundColor: palette.dot }}
+                        />
+                        {project.category}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        {project.links.live && (
+                          <LiquidGlassButton
+                            href={project.links.live}
+                            target="_blank"
+                            rel="noreferrer"
+                            variant="primary"
+                            size="sm"
+                          >
+                            <span>Live</span>
+                            <span aria-hidden="true">↗</span>
+                          </LiquidGlassButton>
+                        )}
+                        {project.links.github && (
+                          <LiquidGlassButton
+                            href={project.links.github}
+                            target="_blank"
+                            rel="noreferrer"
+                            variant="glass"
+                            size="sm"
+                          >
+                            <span>Code</span>
+                            <span aria-hidden="true">↗</span>
+                          </LiquidGlassButton>
+                        )}
+                      </div>
                     </div>
+
+                    <h2 className="font-display text-[1.45rem] font-bold tracking-[-0.025em] mb-2.5 leading-snug">
+                      {project.title}
+                    </h2>
+                    <p className="text-[0.9rem] leading-[1.68] text-fg2">
+                      {project.description}
+                    </p>
                   </div>
 
-                  <h2 className="font-display text-[1.45rem] font-bold tracking-[-0.025em] mb-2.5 leading-snug">
-                    {project.title}
-                  </h2>
-                  <p className="text-[0.9rem] leading-[1.68] text-fg2">
-                    {project.description}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="font-mono text-[0.7rem] px-3 py-1 rounded-full border border-border text-fg2"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </motion.article>
-            ))}
+                  <div className="flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="font-mono text-[0.7rem] px-3 py-1 rounded-full border border-border text-fg2"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </motion.article>
+              );
+            })}
           </AnimatePresence>
         </motion.div>
       </div>

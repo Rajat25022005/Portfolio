@@ -5,76 +5,76 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --bg: #05070b;
-    --fg: #f3f6fa;
-    --fg2: #94a3b8;
-    --accent: #67d1e8;
-    --border: rgba(226, 236, 248, 0.11);
-    --card-bg: rgba(255, 255, 255, 0.032);
-    --surface-hover: rgba(255, 255, 255, 0.062);
+    --bg: #0a0a0a;
+    --fg: #f0ede6;
+    --fg2: #9b968d;
+    --accent: #e5dfd3;
+    --border: rgba(240, 237, 230, 0.11);
+    --card-bg: rgba(240, 237, 230, 0.032);
+    --surface-hover: rgba(240, 237, 230, 0.058);
 
-    /* Liquid Glass Bubble Tokens (Dark) */
+    /* Smoked Crystal Liquid Glass Tokens (Dark — Neutral, Zero Neon) */
     --glass-surface: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(255, 255, 255, 0.05) 55%,
-      rgba(255, 255, 255, 0.08) 100%
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.04) 55%,
+      rgba(255, 255, 255, 0.07) 100%
     );
     --glass-primary-surface: linear-gradient(
       180deg,
-      rgba(244, 249, 255, 0.94) 0%,
-      rgba(218, 234, 248, 0.86) 100%
+      #f5f2eb 0%,
+      #e2ddd3 100%
     );
-    --glass-rim: inset 0 1px 0.5px rgba(255, 255, 255, 0.42),
-      inset 0 -1.5px 3px rgba(0, 0, 0, 0.28),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.16);
-    --glass-primary-rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
-      inset 0 -2px 4px rgba(12, 34, 64, 0.18),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.55);
-    --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6),
-      0 2px 10px rgba(64, 180, 224, 0.08);
-    --glass-sheen: rgba(255, 255, 255, 0.28);
-    --glass-dock-bg: rgba(11, 16, 26, 0.62);
-    --glass-card-rim: inset 0 1px 0 rgba(255, 255, 255, 0.12),
-      0 18px 48px -24px rgba(0, 0, 0, 0.72);
-    scrollbar-color: rgba(226, 236, 248, 0.25) #05070b;
+    --glass-rim: inset 0 1px 0.5px rgba(255, 255, 255, 0.36),
+      inset 0 -1.5px 3px rgba(0, 0, 0, 0.35),
+      inset 0 0 0 1px rgba(240, 237, 230, 0.15);
+    --glass-primary-rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+      inset 0 -2px 4px rgba(10, 10, 10, 0.16),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+    --glass-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.72),
+      0 1px 3px rgba(0, 0, 0, 0.45);
+    --glass-sheen: rgba(255, 255, 255, 0.24);
+    --glass-dock-bg: rgba(14, 14, 13, 0.72);
+    --glass-card-rim: inset 0 1px 0 rgba(255, 255, 255, 0.09),
+      0 16px 40px -24px rgba(0, 0, 0, 0.75);
+    scrollbar-color: rgba(240, 237, 230, 0.24) #0a0a0a;
   }
 
   :root.light {
     color-scheme: light;
-    --bg: #f5f7fa;
-    --fg: #0b1220;
-    --fg2: #475569;
-    --accent: #0c6291;
-    --border: rgba(11, 18, 32, 0.1);
-    --card-bg: rgba(255, 255, 255, 0.68);
-    --surface-hover: rgba(255, 255, 255, 0.92);
+    --bg: #f2efe8;
+    --fg: #111110;
+    --fg2: #5c5852;
+    --accent: #2c2a27;
+    --border: rgba(17, 17, 16, 0.11);
+    --card-bg: rgba(255, 253, 249, 0.65);
+    --surface-hover: rgba(255, 253, 249, 0.9);
 
-    /* Liquid Glass Bubble Tokens (Light) */
+    /* Warm Crystal Liquid Glass Tokens (Light) */
     --glass-surface: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.85) 0%,
-      rgba(238, 244, 250, 0.55) 55%,
-      rgba(255, 255, 255, 0.72) 100%
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(244, 240, 232, 0.56) 55%,
+      rgba(255, 255, 255, 0.74) 100%
     );
     --glass-primary-surface: linear-gradient(
       180deg,
-      rgba(17, 27, 45, 0.92) 0%,
-      rgba(11, 18, 32, 0.98) 100%
+      #1c1c1a 0%,
+      #0c0c0b 100%
     );
-    --glass-rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
-      inset 0 -1.5px 3px rgba(15, 23, 42, 0.08),
-      inset 0 0 0 1px rgba(15, 23, 42, 0.1);
-    --glass-primary-rim: inset 0 1px 0.5px rgba(255, 255, 255, 0.35),
-      inset 0 -2px 4px rgba(0, 0, 0, 0.4),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-    --glass-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.18),
-      0 2px 8px rgba(12, 98, 145, 0.08);
-    --glass-sheen: rgba(255, 255, 255, 0.75);
-    --glass-dock-bg: rgba(255, 255, 255, 0.7);
-    --glass-card-rim: inset 0 1px 0 rgba(255, 255, 255, 0.9),
-      0 18px 42px -24px rgba(15, 23, 42, 0.16);
-    scrollbar-color: rgba(15, 23, 42, 0.25) #f5f7fa;
+    --glass-rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+      inset 0 -1.5px 3px rgba(17, 17, 16, 0.08),
+      inset 0 0 0 1px rgba(17, 17, 16, 0.1);
+    --glass-primary-rim: inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.45),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 10px 26px -12px rgba(17, 17, 16, 0.2),
+      0 1px 4px rgba(17, 17, 16, 0.08);
+    --glass-sheen: rgba(255, 255, 255, 0.72);
+    --glass-dock-bg: rgba(248, 245, 239, 0.78);
+    --glass-card-rim: inset 0 1px 0 rgba(255, 255, 255, 0.88),
+      0 14px 36px -22px rgba(17, 17, 16, 0.16);
+    scrollbar-color: rgba(17, 17, 16, 0.24) #f2efe8;
   }
 
   html,
@@ -94,12 +94,12 @@
   }
 
   ::selection {
-    background: var(--accent);
-    color: #05070b;
+    background: var(--fg);
+    color: var(--bg);
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--fg);
     outline-offset: 3px;
   }
 
@@ -116,8 +116,8 @@
     overflow: hidden;
     border-radius: 9999px;
     background: var(--glass-surface);
-    backdrop-filter: blur(22px) saturate(185%);
-    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
     box-shadow: var(--glass-rim), var(--glass-shadow);
     color: var(--fg);
     transition: box-shadow 0.25s ease, filter 0.25s ease;
@@ -152,8 +152,8 @@
     height: 36%;
     border-radius: 9999px;
     pointer-events: none;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), transparent);
-    opacity: 0.65;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), transparent);
+    opacity: 0.6;
     z-index: 0;
   }
 
@@ -164,29 +164,33 @@
   }
 
   .glass-bubble-primary::after {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent);
-    opacity: 0.55;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), transparent);
+    opacity: 0.5;
   }
 
   .glass-dock {
     background: var(--glass-dock-bg);
-    backdrop-filter: blur(24px) saturate(185%);
-    -webkit-backdrop-filter: blur(24px) saturate(185%);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
     box-shadow: var(--glass-rim), 0 14px 36px -16px rgba(0, 0, 0, 0.45);
   }
 
   .glass-card {
-    background: var(--card-bg);
+    background-color: var(--card-bg);
     border: 1px solid var(--border);
-    backdrop-filter: blur(18px) saturate(150%);
-    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
     box-shadow: var(--glass-card-rim);
     transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
   }
 
   .glass-card:hover {
-    background: var(--surface-hover);
-    border-color: rgba(103, 209, 232, 0.26);
+    background-color: var(--surface-hover);
+    border-color: rgba(240, 237, 230, 0.24);
+  }
+
+  :root.light .glass-card:hover {
+    border-color: rgba(17, 17, 16, 0.22);
   }
 
   .tabular-nums {

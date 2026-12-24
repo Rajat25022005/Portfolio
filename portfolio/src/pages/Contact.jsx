@@ -42,7 +42,7 @@ const Contact = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
           <div className="py-4">
             <h1 className="font-display text-[clamp(2.6rem,6vw,4.75rem)] font-extrabold leading-[1.02] tracking-[-0.04em] mb-6">
-              Say <span className="font-serif italic font-normal text-accent">hello</span>.
+              Say <span className="font-serif italic font-normal opacity-90">hello</span>.
             </h1>
             <p className="text-[1rem] text-fg2 leading-[1.7] max-w-[44ch] mb-10">
               Reach out about 2027 internships, Forward Deployed or AI systems engineering roles, or open-source collaboration.

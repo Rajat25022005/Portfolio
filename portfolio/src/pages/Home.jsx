@@ -14,6 +14,14 @@ const VERIFIED_STATS = [
   { value: '6 mo', label: 'Production AI internship' },
 ];
 
+// Rajat's signature 4 editorial project color washes
+const PROJECT_THEMES = [
+  { wash: 'rgba(83, 74, 183, 0.22)', dot: '#7c74d6' },   // Indigo
+  { wash: 'rgba(29, 158, 117, 0.20)', dot: '#2bbd8e' },  // Emerald
+  { wash: 'rgba(216, 90, 48, 0.20)', dot: '#e4744e' },   // Terracotta
+  { wash: 'rgba(136, 135, 128, 0.20)', dot: '#a8a69e' }, // Warm Stone
+];
+
 const Home = () => {
   const [shaderPaused, setShaderPaused] = useState(false);
 
@@ -45,7 +53,7 @@ const Home = () => {
               className="font-display text-[clamp(2.85rem,6.8vw,5.6rem)] font-extrabold leading-[1.01] tracking-[-0.04em] mb-7"
             >
               AI systems built to{' '}
-              <span className="font-serif italic font-normal text-accent">hold up</span>{' '}
+              <span className="font-serif italic font-normal opacity-90">hold up</span>{' '}
               in production.
             </motion.h1>
 
@@ -132,66 +140,77 @@ const Home = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {projects.slice(0, 4).map((project) => (
-              <motion.article
-                key={project.id}
-                whileHover={{ y: -2 }}
-                transition={{ type: 'spring', visualDuration: 0.24, bounce: 0.08 }}
-                className="glass-card rounded-3xl p-8 md:p-9 flex flex-col justify-between gap-7"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-5">
-                    <span className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-fg2">
-                      {project.category}
-                    </span>
-                    <div className="flex items-center gap-2">
-                      {project.links.live && (
-                        <LiquidGlassButton
-                          href={project.links.live}
-                          target="_blank"
-                          rel="noreferrer"
-                          variant="primary"
-                          size="sm"
-                        >
-                          <span>Live</span>
-                          <span aria-hidden="true">↗</span>
-                        </LiquidGlassButton>
-                      )}
-                      {project.links.github && (
-                        <LiquidGlassButton
-                          href={project.links.github}
-                          target="_blank"
-                          rel="noreferrer"
-                          variant="glass"
-                          size="sm"
-                        >
-                          <span>Code</span>
-                          <span aria-hidden="true">↗</span>
-                        </LiquidGlassButton>
-                      )}
+            {projects.slice(0, 4).map((project, idx) => {
+              const palette = PROJECT_THEMES[idx % PROJECT_THEMES.length];
+              return (
+                <motion.article
+                  key={project.id}
+                  whileHover={{ y: -2 }}
+                  transition={{ type: 'spring', visualDuration: 0.24, bounce: 0.08 }}
+                  style={{
+                    backgroundImage: `linear-gradient(135deg, ${palette.wash} 0%, rgba(0, 0, 0, 0) 68%)`,
+                  }}
+                  className="glass-card rounded-3xl p-8 md:p-9 flex flex-col justify-between gap-7"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-5">
+                      <span className="inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-fg2">
+                        <span
+                          aria-hidden="true"
+                          className="w-2 h-2 rounded-full"
+                          style={{ backgroundColor: palette.dot }}
+                        />
+                        {project.category}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        {project.links.live && (
+                          <LiquidGlassButton
+                            href={project.links.live}
+                            target="_blank"
+                            rel="noreferrer"
+                            variant="primary"
+                            size="sm"
+                          >
+                            <span>Live</span>
+                            <span aria-hidden="true">↗</span>
+                          </LiquidGlassButton>
+                        )}
+                        {project.links.github && (
+                          <LiquidGlassButton
+                            href={project.links.github}
+                            target="_blank"
+                            rel="noreferrer"
+                            variant="glass"
+                            size="sm"
+                          >
+                            <span>Code</span>
+                            <span aria-hidden="true">↗</span>
+                          </LiquidGlassButton>
+                        )}
+                      </div>
                     </div>
+
+                    <h3 className="font-display text-[1.5rem] font-bold tracking-[-0.025em] mb-3 leading-snug">
+                      {project.title}
+                    </h3>
+                    <p className="text-[0.92rem] leading-[1.68] text-fg2">
+                      {project.description}
+                    </p>
                   </div>
 
-                  <h3 className="font-display text-[1.5rem] font-bold tracking-[-0.025em] mb-3 leading-snug">
-                    {project.title}
-                  </h3>
-                  <p className="text-[0.92rem] leading-[1.68] text-fg2">
-                    {project.description}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.slice(0, 5).map((tag) => (
-                    <span
-                      key={tag}
-                      className="font-mono text-[0.7rem] px-3 py-1 rounded-full border border-border text-fg2"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </motion.article>
-            ))}
+                  <div className="flex flex-wrap gap-2">
+                    {project.tags.slice(0, 5).map((tag) => (
+                      <span
+                        key={tag}
+                        className="font-mono text-[0.7rem] px-3 py-1 rounded-full border border-border text-fg2"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -226,10 +245,10 @@ const Home = () => {
                       {item.period}
                     </span>
                   </div>
-                  <div className="text-[0.9rem] font-medium text-accent mb-5">{item.company}</div>
+                  <div className="text-[0.9rem] font-medium text-fg/80 mb-5">{item.company}</div>
                   <ul className="space-y-3 text-[0.9rem] leading-[1.65] text-fg2">
                     {item.bullets.map((b) => (
-                      <li key={b} className="pl-4 relative before:content-['•'] before:absolute before:left-0 before:text-accent">
+                      <li key={b} className="pl-4 relative before:content-['•'] before:absolute before:left-0 before:text-fg/50">
                         {b}
                       </li>
                     ))}
@@ -260,7 +279,7 @@ const Home = () => {
           <div className="glass-card rounded-[2rem] px-8 py-16 md:py-20 text-center">
             <h2 className="font-display text-[clamp(2.1rem,5vw,3.9rem)] font-extrabold tracking-[-0.04em] leading-[1.04] mb-5">
               Let&apos;s build something{' '}
-              <span className="font-serif italic font-normal text-accent">reliable</span>.
+              <span className="font-serif italic font-normal opacity-90">reliable</span>.
             </h2>
             <p className="text-[0.98rem] text-fg2 max-w-[46ch] mx-auto leading-[1.7] mb-9">
               Available for 6-month Forward Deployed, AI Systems, or Backend internships starting Jan 2027 in Bengaluru and client sites.
