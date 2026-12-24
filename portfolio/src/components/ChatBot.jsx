@@ -4,6 +4,7 @@ import { projects } from '../data/projects';
 import { skills } from '../data/skills';
 import { experience } from '../data/experience';
 import { META } from '../data/constants';
+import LiquidGlassButton from './LiquidGlassButton';
 
 const QUICK_PROMPTS = [
   'EDSHODH internship',
@@ -99,7 +100,7 @@ const ChatBot = () => {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      text: 'Quick portfolio brief for Rajat Malik. Pick a topic below or ask about his EDSHODH internship, Nexus Workplace AI, nexus-billing, nexus-mail, Companion, or verified CI tests.',
+      text: 'Quick brief for Rajat Malik. Pick a topic below or ask about EDSHODH LLP, Nexus Workplace AI, nexus-billing, nexus-mail, Companion, or verified CI tests.',
       links: [],
     },
   ]);
@@ -135,27 +136,27 @@ const ChatBot = () => {
         {isOpen && (
           <motion.section
             aria-label="Portfolio quick brief"
-            initial={{ opacity: 0, y: 14, scale: 0.96 }}
+            initial={{ opacity: 0, y: 12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.96 }}
-            transition={{ type: 'spring', visualDuration: 0.26, bounce: 0.08 }}
-            className="absolute bottom-16 right-0 w-[360px] max-h-[510px] bg-bg border border-border shadow-2xl rounded-2xl flex flex-col overflow-hidden max-md:fixed max-md:inset-x-4 max-md:bottom-20 max-md:w-auto max-md:max-h-[70vh]"
+            exit={{ opacity: 0, y: 8, scale: 0.98 }}
+            transition={{ type: 'spring', visualDuration: 0.25, bounce: 0.06 }}
+            className="absolute bottom-16 right-0 w-[370px] max-h-[520px] glass-dock rounded-3xl flex flex-col overflow-hidden max-md:fixed max-md:inset-x-4 max-md:bottom-20 max-md:w-auto max-md:max-h-[70vh]"
           >
-            <div className="px-4 py-3.5 border-b border-border bg-cardBg flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-full bg-fg text-bg flex items-center justify-center font-display font-bold text-[0.7rem]">
+            <div className="px-5 py-4 border-b border-border flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full glass-bubble-primary flex items-center justify-center font-display font-bold text-[0.72rem] text-bg">
                   RM
                 </div>
                 <div>
-                  <div className="font-display text-[0.82rem] font-bold leading-tight">Portfolio Brief</div>
-                  <div className="text-[0.68rem] opacity-60">Instant answers · Verified data</div>
+                  <div className="font-display text-[0.85rem] font-bold leading-tight">Portfolio Brief</div>
+                  <div className="text-[0.7rem] text-fg2">Instant answers · Verified data</div>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close portfolio brief"
-                className="w-7 h-7 rounded-full flex items-center justify-center opacity-60 hover:opacity-100 hover:bg-cardBg transition-opacity text-lg leading-none"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-fg2 hover:text-fg hover:bg-cardBg transition-colors text-lg leading-none"
               >
                 ×
               </button>
@@ -165,22 +166,22 @@ const ChatBot = () => {
               {messages.map((msg, idx) => (
                 <div key={idx} className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
                   <div
-                    className={`max-w-[88%] px-3.5 py-2.5 rounded-2xl text-[0.82rem] leading-[1.55] ${
+                    className={`max-w-[88%] px-4 py-2.5 rounded-2xl text-[0.83rem] leading-[1.58] ${
                       msg.role === 'user'
-                        ? 'bg-fg text-bg rounded-tr-sm'
+                        ? 'glass-bubble-primary text-bg rounded-tr-sm'
                         : 'bg-cardBg border border-border rounded-tl-sm'
                     }`}
                   >
                     <p>{msg.text}</p>
                     {msg.links && msg.links.length > 0 && (
-                      <div className="flex flex-wrap gap-2 mt-2 pt-2 border-t border-border/60">
+                      <div className="flex flex-wrap gap-3 mt-2.5 pt-2 border-t border-border/60">
                         {msg.links.map((l) => (
                           <a
                             key={l.href}
                             href={l.href}
                             target={l.href.startsWith('mailto:') ? undefined : '_blank'}
                             rel={l.href.startsWith('mailto:') ? undefined : 'noreferrer'}
-                            className="text-[0.72rem] font-semibold underline underline-offset-2 text-accent hover:opacity-80"
+                            className="text-[0.74rem] font-semibold underline underline-offset-2 text-accent hover:opacity-80"
                           >
                             {l.label} ↗
                           </a>
@@ -193,20 +194,20 @@ const ChatBot = () => {
               <div ref={messagesEndRef} />
             </div>
 
-            <div className="px-3.5 pb-2 pt-1 flex flex-wrap gap-1.5">
+            <div className="px-4 pb-2.5 pt-1 flex flex-wrap gap-1.5">
               {QUICK_PROMPTS.map((chip) => (
                 <button
                   key={chip}
                   type="button"
                   onClick={() => sendPrompt(chip)}
-                  className="text-[0.7rem] px-2.5 py-1 rounded-full border border-border bg-cardBg hover:bg-fg hover:text-bg transition-colors"
+                  className="glass-bubble text-[0.71rem] font-medium px-3 py-1.5"
                 >
-                  {chip}
+                  <span className="relative z-10">{chip}</span>
                 </button>
               ))}
             </div>
 
-            <form onSubmit={handleSubmit} className="p-3 border-t border-border flex gap-2">
+            <form onSubmit={handleSubmit} className="p-3.5 border-t border-border flex gap-2">
               <label htmlFor="portfolio-brief-input" className="sr-only">
                 Ask about Rajat Malik
               </label>
@@ -221,12 +222,12 @@ const ChatBot = () => {
                   }
                 }}
                 placeholder="Ask about projects, billing, tests..."
-                className="flex-1 bg-cardBg border border-border rounded-full px-3.5 py-2 text-[0.82rem] focus:border-fg transition-colors"
+                className="flex-1 bg-cardBg border border-border rounded-full px-4 py-2 text-[0.83rem] focus:border-accent transition-colors"
               />
               <button
                 type="submit"
                 aria-label="Send question"
-                className="w-9 h-9 rounded-full bg-fg text-bg flex items-center justify-center font-bold text-sm hover:opacity-85 transition-opacity"
+                className="w-9 h-9 rounded-full glass-bubble-primary text-bg flex items-center justify-center font-bold text-sm hover:opacity-90 transition-opacity"
               >
                 ↑
               </button>
@@ -235,19 +236,17 @@ const ChatBot = () => {
         )}
       </AnimatePresence>
 
-      <motion.button
-        type="button"
-        whileHover={{ scale: 1.03 }}
-        whileTap={{ scale: 0.97 }}
-        transition={{ type: 'spring', visualDuration: 0.22, bounce: 0.1 }}
+      <LiquidGlassButton
         onClick={() => setIsOpen((v) => !v)}
-        aria-expanded={isOpen}
-        aria-label={isOpen ? 'Close quick brief' : 'Open quick brief'}
-        className="flex items-center gap-2 px-5 h-12 rounded-full bg-fg text-bg shadow-xl border border-border font-display text-[0.74rem] font-bold uppercase tracking-[0.09em]"
+        variant="glass"
+        size="md"
+        ariaExpanded={isOpen}
+        ariaLabel={isOpen ? 'Close quick brief' : 'Open quick brief'}
+        className="shadow-2xl"
       >
         <span>{isOpen ? 'Close' : 'Quick Brief'}</span>
         <span aria-hidden="true">{isOpen ? '×' : '↗'}</span>
-      </motion.button>
+      </LiquidGlassButton>
     </div>
   );
 };

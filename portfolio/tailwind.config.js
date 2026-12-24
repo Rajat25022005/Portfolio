@@ -4,7 +4,7 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class', // we'll use a standard toggle but configure the colors using CSS variables
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
@@ -16,7 +16,10 @@ export default {
         cardBg: 'var(--card-bg)',
       },
       fontFamily: {
-        display: ['Syne', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
     },
   },

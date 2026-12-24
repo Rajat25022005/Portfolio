@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { useTheme } from '../hooks/useTheme';
 import { NAV_LINKS } from '../data/constants';
+import LiquidGlassButton from './LiquidGlassButton';
 
 const Navbar = () => {
   const { theme, toggleTheme } = useTheme();
@@ -10,101 +11,104 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-[100] border-b border-border bg-bg/85 backdrop-blur-md transition-colors duration-300">
-      <nav
-        aria-label="Primary navigation"
-        className="flex items-center justify-between py-[1.15rem] px-[2.5rem] max-md:py-[0.95rem] max-md:px-[1.2rem]"
-      >
-        <Link
-          to="/"
-          onClick={() => setMobileOpen(false)}
-          className="font-display text-[1.08rem] font-bold tracking-[-0.02em] hover:opacity-80 transition-opacity"
+    <header className="fixed top-0 inset-x-0 z-[100] pointer-events-none">
+      <div className="max-w-[1160px] mx-auto px-6 md:px-10 pt-4">
+        <nav
+          aria-label="Primary navigation"
+          className="pointer-events-auto glass-dock rounded-full px-4 md:px-5 py-2 flex items-center justify-between gap-4"
         >
-          Rajat <em className="italic font-[Georgia,serif] font-normal">Malik</em>
-        </Link>
-
-        <div className="flex items-center gap-[2rem] text-[0.78rem] tracking-[0.09em] uppercase max-md:hidden">
-          {NAV_LINKS.map((item) => {
-            const isActive = location.pathname === item.path;
-            return (
-              <Link
-                key={item.id}
-                to={item.path}
-                className={`relative py-1 transition-opacity ${
-                  isActive ? 'opacity-100 font-semibold' : 'opacity-65 hover:opacity-100'
-                }`}
-              >
-                {item.label}
-                {isActive && (
-                  <motion.span
-                    layoutId="nav-active-underline"
-                    transition={{ type: 'spring', visualDuration: 0.28, bounce: 0.08 }}
-                    className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-fg"
-                  />
-                )}
-              </Link>
-            );
-          })}
-        </div>
-
-        <div className="flex items-center gap-[0.75rem]">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            className="bg-transparent border border-border text-fg font-display text-[0.72rem] tracking-[0.08em] uppercase py-[0.45rem] px-[0.95rem] cursor-pointer rounded-full transition-colors duration-200 hover:bg-fg hover:text-bg"
-          >
-            {theme === 'dark' ? 'Light' : 'Dark'}
-          </button>
-
           <Link
-            to="/contact"
-            className="max-md:hidden bg-fg text-bg font-display text-[0.72rem] tracking-[0.08em] uppercase py-[0.45rem] px-[1.15rem] rounded-full font-semibold transition-opacity duration-200 hover:opacity-85"
+            to="/"
+            onClick={() => setMobileOpen(false)}
+            className="font-display text-[0.98rem] font-bold tracking-[-0.02em] px-2 py-1 hover:opacity-80 transition-opacity whitespace-nowrap"
           >
-            Get in touch
+            Rajat <span className="font-serif italic font-normal text-[1.15rem]">Malik</span>
           </Link>
 
-          <button
-            type="button"
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-menu"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="hidden max-md:inline-flex items-center justify-center w-9 h-9 rounded-full border border-border text-fg"
-          >
-            <span className="text-sm font-bold">{mobileOpen ? '×' : '≡'}</span>
-          </button>
-        </div>
-      </nav>
-
-      <AnimatePresence initial={false}>
-        {mobileOpen && (
-          <motion.div
-            id="mobile-nav-menu"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            style={{ overflow: 'hidden' }}
-            className="md:hidden border-t border-border bg-bg"
-          >
-            <div className="flex flex-col px-[1.2rem] py-4 gap-3 text-[0.82rem] uppercase tracking-[0.1em]">
-              {NAV_LINKS.map((item) => (
+          <div className="flex items-center gap-1 max-md:hidden">
+            {NAV_LINKS.map((item) => {
+              const isActive = location.pathname === item.path;
+              return (
                 <Link
                   key={item.id}
                   to={item.path}
-                  onClick={() => setMobileOpen(false)}
-                  className={`py-2 ${
-                    location.pathname === item.path ? 'opacity-100 font-bold' : 'opacity-70'
+                  className={`relative isolate px-4 py-1.5 rounded-full text-[0.82rem] font-medium transition-colors ${
+                    isActive ? 'text-bg font-semibold' : 'text-fg2 hover:text-fg'
                   }`}
                 >
-                  {item.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-bubble"
+                      transition={{ type: 'spring', visualDuration: 0.28, bounce: 0.08 }}
+                      className="absolute inset-0 rounded-full glass-bubble-primary z-0"
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
                 </Link>
-              ))}
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <LiquidGlassButton
+              onClick={toggleTheme}
+              size="sm"
+              variant="glass"
+              ariaLabel={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            >
+              {theme === 'dark' ? 'Light' : 'Dark'}
+            </LiquidGlassButton>
+
+            <div className="max-md:hidden">
+              <LiquidGlassButton to="/contact" size="sm" variant="primary">
+                Get in touch
+              </LiquidGlassButton>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-menu"
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="hidden max-md:inline-flex items-center justify-center w-9 h-9 rounded-full glass-bubble text-fg"
+            >
+              <span className="relative z-10 text-sm font-bold">{mobileOpen ? '×' : '≡'}</span>
+            </button>
+          </div>
+        </nav>
+
+        <AnimatePresence initial={false}>
+          {mobileOpen && (
+            <motion.div
+              id="mobile-nav-menu"
+              initial={{ opacity: 0, y: -8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-auto md:hidden mt-2 glass-dock rounded-3xl p-4"
+            >
+              <div className="flex flex-col gap-1">
+                {NAV_LINKS.map((item) => {
+                  const isActive = location.pathname === item.path;
+                  return (
+                    <Link
+                      key={item.id}
+                      to={item.path}
+                      onClick={() => setMobileOpen(false)}
+                      className={`px-4 py-3 rounded-2xl text-[0.9rem] font-medium transition-colors ${
+                        isActive ? 'glass-bubble-primary text-bg font-semibold' : 'text-fg hover:bg-cardBg'
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </header>
   );
 };

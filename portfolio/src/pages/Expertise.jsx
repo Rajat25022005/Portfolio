@@ -1,8 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Link } from 'react-router-dom';
 import { skills } from '../data/skills';
-import ScrollReveal from '../components/ScrollReveal';
+import LiquidGlassButton from '../components/LiquidGlassButton';
 
 const Expertise = () => {
   return (
@@ -11,68 +10,60 @@ const Expertise = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
-      className="min-h-screen"
+      className="min-h-screen pt-32 pb-20"
     >
-      <div className="px-[2.5rem] pt-[4.5rem] pb-[3.5rem] border-b border-border max-md:px-[1.2rem] max-md:pt-[3rem]">
-        <h1 className="font-display text-[clamp(2.8rem,7.2vw,6rem)] font-extrabold leading-[0.95] tracking-[-0.04em] mb-[1.2rem]">
-          Technical <em className="italic font-[Georgia,serif] font-normal">Expertise</em>
-        </h1>
-        <p className="text-[0.95rem] leading-[1.7] opacity-75 max-w-[520px]">
-          Languages, agent frameworks, multi-tenant data stores, and verification tools used across my production systems and internship work.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 border-b border-border">
-        {skills.map((skill, index) => (
-          <ScrollReveal
-            key={skill.id}
-            delay={index * 0.05}
-            className="grid grid-cols-[1fr_2fr] border-b border-border last:border-b-0 max-md:grid-cols-1"
-          >
-            <div className="p-[2.6rem_2.5rem] border-r border-border max-md:border-r-0 max-md:border-b max-md:p-[1.8rem_1.2rem]">
-              <div className="font-mono text-[0.72rem] tracking-[0.12em] uppercase opacity-50 mb-3">
-                0{index + 1}
-              </div>
-              <h2 className="font-display text-[1.75rem] font-bold tracking-[-0.03em] leading-tight mb-2">
-                {skill.title}
-              </h2>
-              <p className="text-[0.86rem] opacity-70 leading-[1.6]">{skill.summary}</p>
-            </div>
-            <div className="p-[2.6rem_2.5rem] flex flex-wrap gap-2.5 items-center content-center max-md:p-[1.8rem_1.2rem]">
-              {skill.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-4 py-2 border border-border rounded-full text-[0.82rem] font-medium tracking-[0.01em] bg-cardBg hover:bg-fg hover:text-bg transition-colors duration-200"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </ScrollReveal>
-        ))}
-      </div>
-
-      <section className="py-[5rem] px-[2.5rem] max-md:px-[1.2rem] text-center border-b border-border">
-        <h2 className="font-display text-[clamp(2rem,5vw,4rem)] font-extrabold tracking-[-0.04em] leading-[0.98] mb-6">
-          Want to see these systems <em className="italic font-[Georgia,serif] font-normal">in action?</em>
-        </h2>
-        <div className="flex justify-center gap-3 flex-wrap">
-          <Link
-            to="/projects"
-            className="inline-flex items-center gap-2 bg-fg text-bg font-display text-[0.82rem] font-bold uppercase tracking-[0.06em] py-[0.85rem] px-[1.8rem] rounded-full hover:opacity-90 transition-opacity"
-          >
-            <span>Browse projects</span>
-            <span aria-hidden="true">→</span>
-          </Link>
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 border border-border text-fg font-display text-[0.82rem] font-bold uppercase tracking-[0.06em] py-[0.85rem] px-[1.8rem] rounded-full hover:bg-fg hover:text-bg transition-colors"
-          >
-            <span>Get in touch</span>
-            <span aria-hidden="true">→</span>
-          </Link>
+      <div className="max-w-[1160px] mx-auto px-6 md:px-10">
+        <div className="mb-14">
+          <h1 className="font-display text-[clamp(2.6rem,6vw,4.75rem)] font-extrabold leading-[1.02] tracking-[-0.04em] mb-4">
+            Technical <span className="font-serif italic font-normal text-accent">Expertise</span>
+          </h1>
+          <p className="text-[1rem] leading-[1.7] text-fg2 max-w-[54ch]">
+            Languages, agent frameworks, multi-tenant data stores, and verification tools used across my production systems and internship work.
+          </p>
         </div>
-      </section>
+
+        <div className="flex flex-col gap-6 mb-20">
+          {skills.map((skill) => (
+            <div
+              key={skill.id}
+              className="glass-card rounded-3xl p-8 md:p-10 grid grid-cols-1 md:grid-cols-[1fr_1.7fr] gap-8 items-center"
+            >
+              <div>
+                <h2 className="font-display text-[1.6rem] font-bold tracking-[-0.025em] leading-tight mb-2">
+                  {skill.title}
+                </h2>
+                <p className="text-[0.9rem] text-fg2 leading-[1.65]">{skill.summary}</p>
+              </div>
+              <div className="flex flex-wrap gap-2.5">
+                {skill.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="glass-bubble px-4 py-2 text-[0.82rem] font-medium"
+                  >
+                    <span className="relative z-10">{tag}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="glass-card rounded-[2rem] px-8 py-14 text-center">
+          <h2 className="font-display text-[clamp(1.8rem,4.5vw,3.2rem)] font-extrabold tracking-[-0.035em] leading-[1.06] mb-7">
+            See these systems <span className="font-serif italic font-normal text-accent">in action</span>.
+          </h2>
+          <div className="flex justify-center gap-3.5 flex-wrap">
+            <LiquidGlassButton to="/projects" variant="primary" size="lg">
+              <span>Browse projects</span>
+              <span aria-hidden="true">→</span>
+            </LiquidGlassButton>
+            <LiquidGlassButton to="/contact" variant="glass" size="lg">
+              <span>Get in touch</span>
+              <span aria-hidden="true">→</span>
+            </LiquidGlassButton>
+          </div>
+        </div>
+      </div>
     </motion.div>
   );
 };

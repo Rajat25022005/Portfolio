@@ -4,36 +4,40 @@ import { SOCIAL_LINKS, NAV_LINKS, META } from '../data/constants';
 
 const Footer = () => {
   return (
-    <footer className="pt-[3rem] pb-[5.5rem] px-[2.5rem] grid grid-cols-[1fr_auto_1fr] items-center gap-[2rem] max-md:grid-cols-1 max-md:text-center max-md:px-[1.2rem]">
-      <div className="font-display text-[0.95rem] font-bold">
-        Rajat <em className="italic font-[Georgia,serif] font-normal">Malik</em>
-      </div>
+    <footer className="border-t border-border mt-12">
+      <div className="max-w-[1160px] mx-auto px-6 md:px-10 pt-12 pb-24 flex flex-col gap-8">
+        <div className="flex items-center justify-between gap-6 flex-wrap max-md:flex-col max-md:items-start">
+          <div className="font-display text-[1rem] font-bold tracking-[-0.02em]">
+            Rajat <span className="font-serif italic font-normal text-[1.18rem]">Malik</span>
+          </div>
 
-      <div className="flex gap-[1.8rem] text-[0.74rem] tracking-[0.09em] uppercase opacity-70 justify-center flex-wrap">
-        {NAV_LINKS.map((item) => (
-          <Link key={item.id} to={item.path} className="hover:opacity-100 transition-opacity">
-            {item.label}
-          </Link>
-        ))}
-      </div>
+          <div className="flex gap-6 text-[0.82rem] text-fg2 flex-wrap">
+            {NAV_LINKS.map((item) => (
+              <Link key={item.id} to={item.path} className="hover:text-fg transition-colors">
+                {item.label}
+              </Link>
+            ))}
+          </div>
 
-      <div className="flex gap-[1.4rem] justify-end text-[0.74rem] tracking-[0.09em] uppercase opacity-70 max-md:justify-center flex-wrap">
-        {SOCIAL_LINKS.filter((l) => l.id !== 'email').map((link) => (
-          <a
-            key={link.id}
-            href={link.url}
-            target="_blank"
-            rel="noreferrer"
-            className="hover:opacity-100 transition-opacity"
-          >
-            {link.label}
-          </a>
-        ))}
-      </div>
+          <div className="flex gap-5 text-[0.82rem] text-fg2 flex-wrap">
+            {SOCIAL_LINKS.filter((l) => l.id !== 'email').map((link) => (
+              <a
+                key={link.id}
+                href={link.url}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-fg transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
 
-      <div className="col-span-full border-t border-border pt-[1.4rem] text-[0.74rem] opacity-50 flex justify-between max-md:flex-col max-md:gap-[0.4rem] max-md:text-center">
-        <span>© {new Date().getFullYear()} {META.name}</span>
-        <span>{META.location}</span>
+        <div className="pt-6 border-t border-border/70 text-[0.78rem] text-fg2/80 flex items-center justify-between gap-3 flex-wrap">
+          <span>© {new Date().getFullYear()} {META.name}</span>
+          <span>{META.location}</span>
+        </div>
       </div>
     </footer>
   );
