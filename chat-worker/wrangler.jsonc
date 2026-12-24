@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rajat-portfolio-chat",
+  "main": "src/index.js",
+  "compatibility_date": "2026-04-01",
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  },
+  "vars": {
+    "GROQ_MODEL": "qwen/qwen3.8-27b",
+    "GROQ_FALLBACK_MODEL": "openai/gpt-oss-20b",
+    "ALLOWED_ORIGINS": "https://rajatmalik.online,https://www.rajatmalik.online,https://portfolio-50395.web.app,https://portfolio-50395.firebaseapp.com,http://127.0.0.1:4199,http://localhost:5173"
+  }
+}

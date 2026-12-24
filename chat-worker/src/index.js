@@ -226,6 +226,13 @@ export default {
 
         if (!groqRes.ok) {
           lastStatus = groqRes.status;
+          console.error(
+            JSON.stringify({
+              event: 'groq_upstream_error',
+              model,
+              status: groqRes.status,
+            })
+          );
           continue;
         }
 
@@ -248,7 +255,13 @@ export default {
         502,
         corsHeaders
       );
-    } catch {
+    } catch (err) {
+      console.error(
+        JSON.stringify({
+          event: 'groq_fetch_exception',
+          error: err instanceof Error ? err.message : String(err),
+        })
+      );
       return jsonResponse({ error: 'Failed to reach AI provider' }, 502, corsHeaders);
     }
   },
