@@ -10,8 +10,7 @@ void main() {
 `;
 
 // Ported from Figma "Moving gradient" shader (id: 92e3865a-cafa-46dd-bafc-81fac7478aaf):
-// High-visibility sculpted architectural silk waves in warm obsidian/bronze (dark)
-// and warm travertine/sandstone (light), with zero cyan AI neon.
+// Restrained monochrome graphite/obsidian silk in dark mode & warm alabaster linen in light mode.
 const FRAGMENT_SHADER = `
 precision highp float;
 
@@ -151,91 +150,79 @@ vec3 mixOklab(vec3 a, vec3 b, float t) {
 }
 
 float heightAt(vec2 uv, float morphTime) {
-  vec3 primaryDrift = normalize(vec3(0.73, -0.41, 0.55)) * morphTime * 0.11;
+  vec3 primaryDrift = normalize(vec3(0.73, -0.41, 0.55)) * morphTime * 0.09;
   vec3 curve = vec3(
-    sin(morphTime * 0.07),
-    sin(morphTime * 0.045 + 1.73),
-    cos(morphTime * 0.03 + 4.11)
-  ) * 0.2;
+    sin(morphTime * 0.065),
+    sin(morphTime * 0.041 + 1.73),
+    cos(morphTime * 0.027 + 4.11)
+  ) * 0.16;
 
-  vec3 p = vec3(uv * 1.65, 0.35) + vec3(1.7, 3.1, 5.3) + primaryDrift + curve;
-  vec3 warpMotion = normalize(vec3(-0.46, 0.38, 0.80)) * morphTime * 0.13;
-  vec3 warp = warpVector(p * 0.56 + warpMotion * 0.44 + vec3(0.7, -1.1, 0.4)) * 0.44;
+  vec3 p = vec3(uv * 1.45, 0.35) + vec3(1.7, 3.1, 5.3) + primaryDrift + curve;
+  vec3 warpMotion = normalize(vec3(-0.46, 0.38, 0.80)) * morphTime * 0.11;
+  vec3 warp = warpVector(p * 0.52 + warpMotion * 0.42 + vec3(0.7, -1.1, 0.4)) * 0.34;
   return fbm(p + warp);
 }
 
 void main() {
   float aspect = uResolution.x / max(uResolution.y, 1.0);
   vec2 centered = (vUv - 0.5) * vec2(aspect, 1.0);
-  vec2 pointerOffset = (uPointer - 0.5) * 0.26;
+  vec2 pointerOffset = (uPointer - 0.5) * 0.24;
   vec2 uv = centered - pointerOffset;
 
-  float morphTime = uTime * 1.05;
+  float morphTime = uTime * 0.95;
   float field = heightAt(uv, morphTime);
 
-  // Sculpted silk ridges with crisp directional lighting so topography is unmistakably visible
-  float eps = 0.015;
+  // Subtle architectural satin light across sculpted folds (no neon glow)
+  float eps = 0.018;
   float hx = heightAt(uv + vec2(eps, 0.0), morphTime);
   float hy = heightAt(uv + vec2(0.0, eps), morphTime);
-  vec3 normal = normalize(vec3((field - hx) * 4.4, (field - hy) * 4.4, 1.0));
-  vec3 keyDir = normalize(vec3(-0.4 + pointerOffset.x, 0.72 + pointerOffset.y, 0.65));
-  vec3 rimDir = normalize(vec3(0.65, -0.45, 0.55));
+  vec3 normal = normalize(vec3((field - hx) * 2.8, (field - hy) * 2.8, 1.0));
+  vec3 keyDir = normalize(vec3(-0.35 + pointerOffset.x, 0.65 + pointerOffset.y, 0.72));
   vec3 viewDir = vec3(0.0, 0.0, 1.0);
   vec3 halfDir = normalize(keyDir + viewDir);
   float facing = max(dot(normal, viewDir), 0.0);
-  float fresnel = pow(1.0 - facing, 2.2);
+  float fresnel = pow(1.0 - facing, 2.8);
   float keyLight = max(dot(normal, keyDir), 0.0);
-  float rimLight = max(dot(normal, rimDir), 0.0);
-  float satinSpec = pow(max(dot(normal, halfDir), 0.0), 22.0) * 0.42;
+  float satinSpec = pow(max(dot(normal, halfDir), 0.0), 28.0) * 0.22;
 
-  // Fine topographic contour lines along the wave height for crisp architectural depth
-  float contourWave = abs(fract(field * 6.5 + 0.5) - 0.5);
-  float contourLine = 1.0 - smoothstep(0.0, 0.045, contourWave);
+  float t = clamp((field * 0.5 + 0.5 - 0.5) * 2.2 + 0.5, 0.0, 1.0);
 
-  float t = clamp((field * 0.5 + 0.5 - 0.5) * 2.5 + 0.5, 0.0, 1.0);
-
-  // Dark Mode: Matte Carbon -> Warm Espresso -> Brushed Bronze-Stone -> Champagne Pewter Silk
+  // Dark Mode: True Matte Carbon -> Smoked Graphite -> Warm Espresso Stone -> Soft Pewter Silk
   vec3 d0 = vec3(0.039, 0.039, 0.039);
-  vec3 d1 = vec3(0.118, 0.110, 0.102);
-  vec3 d2 = vec3(0.245, 0.214, 0.184);
-  vec3 d3 = vec3(0.415, 0.365, 0.312);
+  vec3 d1 = vec3(0.078, 0.076, 0.073);
+  vec3 d2 = vec3(0.138, 0.128, 0.118);
+  vec3 d3 = vec3(0.225, 0.205, 0.184);
 
-  vec3 darkBase = t < 0.42
-    ? mixOklab(d0, d1, t / 0.42)
-    : (t < 0.78
-      ? mixOklab(d1, d2, (t - 0.42) / 0.36)
-      : mixOklab(d2, d3, (t - 0.78) / 0.22));
-  vec3 darkLit = darkBase * (0.62 + keyLight * 0.55 + rimLight * 0.18)
-    + vec3(0.95, 0.90, 0.82) * (satinSpec * 0.48 + fresnel * 0.18 + contourLine * 0.075);
+  vec3 darkBase = t < 0.45
+    ? mixOklab(d0, d1, t / 0.45)
+    : (t < 0.80
+      ? mixOklab(d1, d2, (t - 0.45) / 0.35)
+      : mixOklab(d2, d3, (t - 0.80) / 0.20));
+  vec3 darkLit = darkBase * (0.76 + keyLight * 0.34)
+    + vec3(0.94, 0.91, 0.86) * (satinSpec * 0.38 + fresnel * 0.07);
 
-  // Light Mode: Warm Paper -> Sculpted Travertine -> Sandstone -> Rich Mineral Taupe
+  // Light Mode: Warm Editorial Paper -> Soft Sand -> Warm Mineral Taupe -> Alabaster Highlight
   vec3 l0 = vec3(0.949, 0.937, 0.910);
-  vec3 l1 = vec3(0.865, 0.835, 0.785);
-  vec3 l2 = vec3(0.755, 0.715, 0.655);
-  vec3 l3 = vec3(0.625, 0.585, 0.535);
+  vec3 l1 = vec3(0.914, 0.896, 0.862);
+  vec3 l2 = vec3(0.865, 0.842, 0.804);
+  vec3 l3 = vec3(0.968, 0.960, 0.942);
 
-  vec3 lightBase = t < 0.42
-    ? mixOklab(l0, l1, t / 0.42)
-    : (t < 0.78
-      ? mixOklab(l1, l2, (t - 0.42) / 0.36)
-      : mixOklab(l2, l3, (t - 0.78) / 0.22));
-  vec3 lightLit = lightBase * (0.86 + keyLight * 0.18)
-    + vec3(1.0, 0.99, 0.97) * (satinSpec * 0.38)
-    - vec3(0.14, 0.13, 0.12) * (fresnel * 0.2 + contourLine * 0.09);
+  vec3 lightBase = t < 0.45
+    ? mixOklab(l0, l1, t / 0.45)
+    : (t < 0.80
+      ? mixOklab(l1, l2, (t - 0.45) / 0.35)
+      : mixOklab(l2, l3, (t - 0.80) / 0.20));
+  vec3 lightLit = lightBase * (0.95 + keyLight * 0.07) + vec3(1.0) * (satinSpec * 0.32 + fresnel * 0.08);
 
   vec3 color = mix(darkLit, lightLit, uThemeMix);
 
-  // Subtle film grain for organic matte finish
-  float grain = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.014;
+  // Ultra-subtle film grain to eliminate gradient banding and keep organic tactile feel
+  float grain = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.012;
 
-  // Broad sculptural presence across right & upper-center while preserving crisp text contrast on left & clean fade at bottom
-  float rightMass = 1.0 - smoothstep(0.12, 1.25, length((vUv - vec2(0.72, 0.54)) * vec2(0.88, 1.12)));
-  float ambientLift = 0.28 * smoothstep(0.05, 0.55, vUv.y);
-  float bottomFade = smoothstep(0.0, 0.22, vUv.y);
-  float mask = clamp(rightMass + ambientLift, 0.0, 1.0) * bottomFade;
-
+  float radial = length((vUv - vec2(0.70, 0.50)) * vec2(0.95, 1.15));
+  float mask = (1.0 - smoothstep(0.10, 1.12, radial)) * smoothstep(0.0, 0.26, vUv.y);
   vec3 bg = mix(vec3(0.039, 0.039, 0.039), vec3(0.949, 0.937, 0.910), uThemeMix);
-  vec3 outColor = mix(bg, color, mask) + grain;
+  vec3 outColor = mix(bg, color, mask * 0.92) + grain;
 
   gl_FragColor = vec4(outColor, 1.0);
 }
@@ -256,14 +243,10 @@ function compileShader(gl, type, source) {
 const HeroShaderCanvas = ({ paused = false }) => {
   const canvasRef = useRef(null);
   const pausedRef = useRef(paused);
-  const resumeLoopRef = useRef(null);
   const [fallback, setFallback] = useState(false);
 
   useEffect(() => {
     pausedRef.current = paused;
-    if (!paused && resumeLoopRef.current) {
-      resumeLoopRef.current();
-    }
   }, [paused]);
 
   useEffect(() => {
@@ -379,7 +362,6 @@ const HeroShaderCanvas = ({ paused = false }) => {
         rafId = requestAnimationFrame(tick);
       }
     };
-    resumeLoopRef.current = startLoop;
 
     const onPointerMove = (e) => {
       const rect = canvas.getBoundingClientRect();
@@ -426,7 +408,6 @@ const HeroShaderCanvas = ({ paused = false }) => {
     }
 
     return () => {
-      resumeLoopRef.current = null;
       if (rafId) cancelAnimationFrame(rafId);
       observer.disconnect();
       ro.disconnect();
@@ -438,7 +419,7 @@ const HeroShaderCanvas = ({ paused = false }) => {
       gl.deleteShader(vs);
       gl.deleteShader(fs);
     };
-  }, []);
+  }, [paused]);
 
   if (fallback) {
     return (
@@ -447,7 +428,7 @@ const HeroShaderCanvas = ({ paused = false }) => {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(circle at 72% 50%, rgba(165, 146, 122, 0.26), transparent 60%)',
+            'radial-gradient(circle at 70% 48%, rgba(220, 205, 185, 0.1), transparent 58%)',
         }}
       />
     );

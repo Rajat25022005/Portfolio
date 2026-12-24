@@ -174,7 +174,7 @@ const ChatBot = () => {
                   >
                     <p>{msg.text}</p>
                     {msg.links && msg.links.length > 0 && (
-                      <div className="flex flex-wrap gap-3 mt-2.5 pt-2 border-t border-borderSubtle">
+                      <div className="flex flex-wrap gap-3 mt-2.5 pt-2 border-t border-border/60">
                         {msg.links.map((l) => (
                           <a
                             key={l.href}

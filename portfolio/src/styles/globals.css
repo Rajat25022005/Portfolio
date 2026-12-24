@@ -6,114 +6,82 @@
   :root {
     color-scheme: dark;
     --bg: #0a0a0a;
-    --fg: #f2efe9;
-    --fg2: #a09b92;
-    --fg-muted: #78736b;
+    --fg: #f0ede6;
+    --fg2: #9b968d;
     --accent: #e5dfd3;
-    --border: rgba(242, 239, 233, 0.16);
-    --border-subtle: rgba(242, 239, 233, 0.1);
-    --card-bg: rgba(242, 239, 233, 0.036);
-    --surface-hover: rgba(242, 239, 233, 0.065);
-    --input-bg: rgba(242, 239, 233, 0.045);
+    --border: rgba(240, 237, 230, 0.11);
+    --card-bg: rgba(240, 237, 230, 0.032);
+    --surface-hover: rgba(240, 237, 230, 0.058);
 
-    /* Smoked Crystal Liquid Glass Tokens (Dark) */
+    /* Smoked Crystal Liquid Glass Tokens (Dark — Neutral, Zero Neon) */
     --glass-surface: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(255, 255, 255, 0.05) 55%,
-      rgba(255, 255, 255, 0.09) 100%
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.04) 55%,
+      rgba(255, 255, 255, 0.07) 100%
     );
     --glass-primary-surface: linear-gradient(
       180deg,
-      #f6f3ed 0%,
-      #e0dad0 100%
+      #f5f2eb 0%,
+      #e2ddd3 100%
     );
-    --glass-rim: inset 0 1px 0.5px rgba(255, 255, 255, 0.4),
-      inset 0 -1.5px 3px rgba(0, 0, 0, 0.38),
-      inset 0 0 0 1px rgba(242, 239, 233, 0.18);
-    --glass-primary-rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.94),
-      inset 0 -2px 4px rgba(10, 10, 10, 0.18),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    --glass-rim: inset 0 1px 0.5px rgba(255, 255, 255, 0.36),
+      inset 0 -1.5px 3px rgba(0, 0, 0, 0.35),
+      inset 0 0 0 1px rgba(240, 237, 230, 0.15);
+    --glass-primary-rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+      inset 0 -2px 4px rgba(10, 10, 10, 0.16),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.45);
     --glass-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.72),
       0 1px 3px rgba(0, 0, 0, 0.45);
-    --glass-sheen: rgba(255, 255, 255, 0.28);
-    --glass-top-glint: linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent);
-    --glass-dock-bg: rgba(16, 15, 14, 0.76);
-    --glass-card-rim: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    --glass-sheen: rgba(255, 255, 255, 0.24);
+    --glass-dock-bg: rgba(14, 14, 13, 0.72);
+    --glass-card-rim: inset 0 1px 0 rgba(255, 255, 255, 0.09),
       0 16px 40px -24px rgba(0, 0, 0, 0.75);
-    --orb-surface: radial-gradient(
-      circle at 32% 28%,
-      rgba(255, 252, 245, 0.24) 0%,
-      rgba(160, 148, 134, 0.12) 38%,
-      rgba(18, 17, 16, 0.76) 100%
-    );
-    --orb-rim: inset 0 2px 2px rgba(255, 255, 255, 0.45),
-      inset 0 -8px 18px rgba(0, 0, 0, 0.55),
-      inset 0 0 0 1px rgba(242, 239, 233, 0.24),
-      0 28px 60px -18px rgba(0, 0, 0, 0.85);
-    --orb-ring: rgba(242, 239, 233, 0.18);
-    --orb-shadow: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 0%, transparent 72%);
-    scrollbar-color: rgba(242, 239, 233, 0.26) #0a0a0a;
+    scrollbar-color: rgba(240, 237, 230, 0.24) #0a0a0a;
   }
 
   :root.light {
     color-scheme: light;
     --bg: #f2efe8;
-    --fg: #141311;
-    --fg2: #524e47;
-    --fg-muted: #6e6960;
-    --accent: #262420;
-    --border: rgba(20, 19, 17, 0.18);
-    --border-subtle: rgba(20, 19, 17, 0.12);
-    --card-bg: rgba(255, 253, 249, 0.72);
-    --surface-hover: rgba(255, 253, 249, 0.94);
-    --input-bg: rgba(255, 253, 249, 0.86);
+    --fg: #111110;
+    --fg2: #5c5852;
+    --accent: #2c2a27;
+    --border: rgba(17, 17, 16, 0.11);
+    --card-bg: rgba(255, 253, 249, 0.65);
+    --surface-hover: rgba(255, 253, 249, 0.9);
 
-    /* Clear Architectural Glass Tokens (Light — High Contrast, Zero Invisible Lines) */
+    /* Warm Crystal Liquid Glass Tokens (Light) */
     --glass-surface: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.88) 0%,
-      rgba(241, 236, 226, 0.72) 55%,
-      rgba(255, 255, 255, 0.82) 100%
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(244, 240, 232, 0.56) 55%,
+      rgba(255, 255, 255, 0.74) 100%
     );
     --glass-primary-surface: linear-gradient(
       180deg,
-      #22201d 0%,
-      #100f0e 100%
+      #1c1c1a 0%,
+      #0c0c0b 100%
     );
-    --glass-rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
-      inset 0 -1.5px 3px rgba(20, 19, 17, 0.1),
-      inset 0 0 0 1px rgba(20, 19, 17, 0.18);
-    --glass-primary-rim: inset 0 1px 0.5px rgba(255, 255, 255, 0.26),
+    --glass-rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+      inset 0 -1.5px 3px rgba(17, 17, 16, 0.08),
+      inset 0 0 0 1px rgba(17, 17, 16, 0.1);
+    --glass-primary-rim: inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
       inset 0 -2px 4px rgba(0, 0, 0, 0.45),
-      inset 0 0 0 1px rgba(20, 19, 17, 0.35);
-    --glass-shadow: 0 10px 24px -12px rgba(20, 19, 17, 0.22),
-      0 1px 4px rgba(20, 19, 17, 0.1);
-    --glass-sheen: rgba(255, 255, 255, 0.82);
-    --glass-top-glint: linear-gradient(180deg, rgba(255, 255, 255, 0.72), transparent);
-    --glass-dock-bg: rgba(250, 248, 242, 0.86);
-    --glass-card-rim: inset 0 1px 0 rgba(255, 255, 255, 0.92),
-      0 14px 34px -20px rgba(20, 19, 17, 0.18);
-    --orb-surface: radial-gradient(
-      circle at 32% 28%,
-      rgba(255, 255, 255, 0.94) 0%,
-      rgba(235, 228, 216, 0.76) 46%,
-      rgba(202, 192, 177, 0.62) 100%
-    );
-    --orb-rim: inset 0 2px 3px rgba(255, 255, 255, 0.98),
-      inset 0 -8px 18px rgba(20, 19, 17, 0.14),
-      inset 0 0 0 1px rgba(20, 19, 17, 0.2),
-      0 26px 52px -18px rgba(20, 19, 17, 0.26);
-    --orb-ring: rgba(20, 19, 17, 0.2);
-    --orb-shadow: radial-gradient(ellipse at center, rgba(20, 19, 17, 0.22) 0%, transparent 72%);
-    scrollbar-color: rgba(20, 19, 17, 0.3) #f2efe8;
+      inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 10px 26px -12px rgba(17, 17, 16, 0.2),
+      0 1px 4px rgba(17, 17, 16, 0.08);
+    --glass-sheen: rgba(255, 255, 255, 0.72);
+    --glass-dock-bg: rgba(248, 245, 239, 0.78);
+    --glass-card-rim: inset 0 1px 0 rgba(255, 255, 255, 0.88),
+      0 14px 36px -22px rgba(17, 17, 16, 0.16);
+    scrollbar-color: rgba(17, 17, 16, 0.24) #f2efe8;
   }
 
   html,
   body {
     background-color: var(--bg);
     color: var(--fg);
-    font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     transition: background-color 0.35s ease, color 0.35s ease;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
@@ -121,7 +89,7 @@
   }
 
   h1, h2, h3 {
-    font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     text-wrap: balance;
   }
 
@@ -135,15 +103,9 @@
     outline-offset: 3px;
   }
 
-  input::placeholder,
-  textarea::placeholder {
-    color: var(--fg-muted);
-    opacity: 1;
-  }
-
   input:user-invalid,
   textarea:user-invalid {
-    border-color: #dc2626;
+    border-color: #ef4444;
   }
 }
 
@@ -190,7 +152,7 @@
     height: 36%;
     border-radius: 9999px;
     pointer-events: none;
-    background: var(--glass-top-glint);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), transparent);
     opacity: 0.6;
     z-index: 0;
   }
@@ -202,15 +164,15 @@
   }
 
   .glass-bubble-primary::after {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.36), transparent);
-    opacity: 0.45;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), transparent);
+    opacity: 0.5;
   }
 
   .glass-dock {
     background: var(--glass-dock-bg);
     backdrop-filter: blur(24px) saturate(160%);
     -webkit-backdrop-filter: blur(24px) saturate(160%);
-    box-shadow: var(--glass-rim), 0 14px 36px -16px rgba(0, 0, 0, 0.35);
+    box-shadow: var(--glass-rim), 0 14px 36px -16px rgba(0, 0, 0, 0.45);
   }
 
   .glass-card {
@@ -224,18 +186,11 @@
 
   .glass-card:hover {
     background-color: var(--surface-hover);
-    border-color: rgba(242, 239, 233, 0.28);
+    border-color: rgba(240, 237, 230, 0.24);
   }
 
   :root.light .glass-card:hover {
-    border-color: rgba(20, 19, 17, 0.3);
-  }
-
-  .glass-orb {
-    background: var(--orb-surface);
-    backdrop-filter: blur(28px) saturate(170%);
-    -webkit-backdrop-filter: blur(28px) saturate(170%);
-    box-shadow: var(--orb-rim);
+    border-color: rgba(17, 17, 16, 0.22);
   }
 
   .tabular-nums {
