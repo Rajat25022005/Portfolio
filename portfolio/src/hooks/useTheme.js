@@ -1,25 +1,34 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 export function useTheme() {
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState(() => {
+    if (typeof window === 'undefined') return 'dark';
+    const saved = localStorage.getItem('portfolio-theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  });
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('portfolio-theme');
-    if (savedTheme === 'light') {
-      setTheme('light');
-      document.body.classList.add('light');
-    } else {
-      document.body.classList.remove('light');
-      localStorage.setItem('portfolio-theme', 'dark');
-    }
+    const root = document.documentElement;
+    root.classList.toggle('light', theme === 'light');
+    localStorage.setItem('portfolio-theme', theme);
+    window.dispatchEvent(new CustomEvent('portfolio-theme-change', { detail: theme }));
+  }, [theme]);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: light)');
+    const onSystemChange = (e) => {
+      if (!localStorage.getItem('portfolio-theme')) {
+        setTheme(e.matches ? 'light' : 'dark');
+      }
+    };
+    mq.addEventListener('change', onSystemChange);
+    return () => mq.removeEventListener('change', onSystemChange);
   }, []);
 
-  const toggleTheme = () => {
-    const newTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(newTheme);
-    document.body.classList.toggle('light', newTheme === 'light');
-    localStorage.setItem('portfolio-theme', newTheme);
-  };
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   return { theme, toggleTheme };
 }

@@ -1,184 +1,252 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import { projects } from '../data/projects';
 import { skills } from '../data/skills';
 import { experience } from '../data/experience';
 import { META } from '../data/constants';
 
+const QUICK_PROMPTS = [
+  'EDSHODH internship',
+  'Nexus & billing ledger',
+  'Verified tests & CI',
+  'Stack & availability',
+];
+
+function answerQuery(raw) {
+  const q = raw.toLowerCase().trim();
+
+  if (q.includes('edshodh') || q.includes('intern') || q.includes('experience') || q.includes('work')) {
+    const exp = experience[0];
+    return {
+      text: `At ${exp.company} (${exp.period}, ${exp.role}), Rajat owned an internal LangChain automation pipeline end to end, exposed an email reply service as an MCP server, built on-device Flask REST APIs with OAuth 2.0 and audit logging, and cut local LLM latency by 80% (2.0 s to 400 ms) using GGUF quantization and Ollama.`,
+      links: [{ label: 'GitHub Profile', href: 'https://github.com/Rajat25022005' }],
+    };
+  }
+
+  if (q.includes('billing') || q.includes('ledger') || q.includes('finance') || q.includes('nexus') || q.includes('stripe')) {
+    return {
+      text: 'Nexus Workplace AI is a live 6-microservice multi-tenant platform on AWS EC2 (Go, Python, Elixir, React/TS, PostgreSQL, Qdrant, BigQuery). Its nexus-billing service implements a GAAP double-entry ledger schema, idempotent Stripe webhook handling, SHA-256 audit hash chaining, and BigQuery WAL metering — verified across 11/11 chaos tests with 0 unbalanced ledgers and 0 token discrepancies.',
+      links: [
+        { label: 'Live App', href: 'https://www.nexusainow.online' },
+        { label: 'Nexus-chat Repo', href: 'https://github.com/Rajat25022005/Nexus-chat' },
+      ],
+    };
+  }
+
+  if (q.includes('mail') || q.includes('email') || q.includes('gmail') || q.includes('rls') || q.includes('hitl')) {
+    return {
+      text: 'Intelligent Mail Assistant (nexus-mail) is a 4,300+ LOC multi-tenant Go email triage and drafting microservice integrated with Nexus-chat, Gmail OAuth 2.0 webhooks, and Google Calendar FreeBusy scheduling. It isolates tenant data via PostgreSQL Row-Level Security (RLS) and enforces draft-first human approval, prompt-injection detection, and private RAG redaction — passing go test -race across 13 tested packages in CI.',
+      links: [{ label: 'Intelligent-Mail-Assistant', href: 'https://github.com/Rajat25022005/Intelligent-Mail-Assistant' }],
+    };
+  }
+
+  if (q.includes('companion') || q.includes('rust') || q.includes('mcp') || q.includes('audit')) {
+    return {
+      text: 'Companion is a 19-crate Rust autonomous agent runtime with structured task contracts, multi-tier memory, MCP (JSON-RPC 2.0) tool transport, policy-enforced capability guards, human-in-the-loop approval gates, PII/secret redaction, an SSE approval dashboard, and a SHA-256 hash-chained audit log (/v1/audit/verify) passing cargo test --workspace in CI.',
+      links: [{ label: 'Companion Repo', href: 'https://github.com/Rajat25022005/Companion' }],
+    };
+  }
+
+  if (q.includes('codemind') || q.includes('graph') || q.includes('neo4j') || q.includes('langgraph')) {
+    return {
+      text: 'CodeMind is a local 5-stage codebase memory tool (with a LangGraph reasoning workflow) that indexes git commits and diffs into Neo4j + Qdrant so teams can trace why code changed, served over FastAPI WebSockets and a React/TypeScript graph UI.',
+      links: [{ label: 'CodeMind Repo', href: 'https://github.com/Rajat25022005/CodeMind' }],
+    };
+  }
+
+  if (q.includes('test') || q.includes('ci') || q.includes('verify') || q.includes('proof') || q.includes('chaos')) {
+    return {
+      text: 'All 3 flagship repositories pass live GitHub Actions CI: Nexus-chat (140/140 ExUnit tests, 11/11 billing chaos tests, 6/6 gateway chaos & 5/5 evals, 16/16 RAG unit + 6/6 evals, 0 cross-tenant leakage), Intelligent-Mail-Assistant (go test -race across 13 tested packages), and Companion (cargo test --workspace across 19 Rust crates).',
+      links: [
+        { label: 'Audit Report', href: 'https://github.com/Rajat25022005/Nexus-chat/blob/master/docs/production_verification_report.md' },
+      ],
+    };
+  }
+
+  if (q.includes('research') || q.includes('hugging') || q.includes('dataset') || q.includes('silence') || q.includes('guard')) {
+    return {
+      text: 'Rajat published the think-in-silence latent reasoning checkpoint and the wiki-multihop-qa-500k dataset (17.6K+ downloads) on HuggingFace, plus Prompt Guard v1 (mDeBERTa-v3 prompt-injection training & ONNX export pipeline across 16 safety datasets).',
+      links: [
+        { label: 'HuggingFace', href: 'https://huggingface.co/rajat5039' },
+        { label: 'Prompt Guard v1', href: 'https://github.com/Rajat25022005/prompt-guard-v1' },
+      ],
+    };
+  }
+
+  if (q.includes('stack') || q.includes('skill') || q.includes('availab') || q.includes('contact') || q.includes('bangalore') || q.includes('cgpa')) {
+    const langs = skills[0]?.tags.join(', ');
+    return {
+      text: `B.E. CS (AI & ML), Chandigarh University (Expected 2027, CGPA 7.62/10.0, Class XII 81%, Class X 82%). Core languages: ${langs}. Open to 6-month internships starting Jan 2027 in Bengaluru and client-site travel.`,
+      links: [
+        { label: `Email ${META.email}`, href: `mailto:${META.email}` },
+        { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rajat-malik-a62876278' },
+      ],
+    };
+  }
+
+  const featuredTitles = projects.slice(0, 4).map((p) => p.title).join(', ');
+  return {
+    text: `Rajat builds production AI agent systems, multi-tenant backends, and verified billing/RAG pipelines. Top projects: ${featuredTitles}. Ask about EDSHODH LLP, nexus-billing, nexus-mail, Companion, CodeMind, verified CI/tests, or availability.`,
+    links: [
+      { label: 'GitHub', href: 'https://github.com/Rajat25022005' },
+      { label: 'Email', href: `mailto:${META.email}` },
+    ],
+  };
+}
+
 const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
-    { role: 'assistant', content: "Yo! What's up? 👋 I'm Rajat's AI twin — think of me as his digital bro. Wanna know about his projects, skills, or what wild stuff he's been building? Hit me up!" }
+    {
+      role: 'assistant',
+      text: 'Quick portfolio brief for Rajat Malik. Pick a topic below or ask about his EDSHODH internship, Nexus Workplace AI, nexus-billing, nexus-mail, Companion, or verified CI tests.',
+      links: [],
+    },
   ]);
   const [input, setInput] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef(null);
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  useEffect(() => {
+    if (isOpen) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [messages, isOpen]);
+
+  const sendPrompt = (text) => {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    const reply = answerQuery(trimmed);
+    setMessages((prev) => [
+      ...prev,
+      { role: 'user', text: trimmed, links: [] },
+      { role: 'assistant', text: reply.text, links: reply.links || [] },
+    ]);
+    setInput('');
   };
 
-  useEffect(() => {
-    scrollToBottom();
-  }, [messages]);
-
-  // Generate Context String
-  const systemPrompt = `
-    You are the AI digital twin of Rajat Malik. You talk like a chill, friendly dude — casual, enthusiastic, and real.
-    Think of yourself as Rajat's homie who knows everything about his work and loves hyping him up.
-    
-    RAJAT'S PROFILE:
-    - Role: AI/ML Developer & Independent Researcher.
-    - Focus: Latent reasoning, Autonomous systems, LLM architectures.
-    - Education: B.E. in CS (AI & ML) at Chandigarh University (2023-2027).
-    
-    EXPERTISE & SKILLS:
-    ${skills.map(s => `- ${s.title}: ${s.tags.join(', ')}`).join('\n')}
-    
-    WORK EXPERIENCE:
-    ${experience.map(e => `- ${e.role} at ${e.company} (${e.period}): ${e.bullets.join(' ')}`).join('\n')}
-    
-    ALL PROJECTS:
-    ${projects.map(p => `- ${p.title}: ${p.description} (Category: ${p.category})`).join('\n')}
-    
-    TONE & STYLE RULES:
-    - Talk like a friendly dude/bro. Use casual language, slang, and be genuinely enthusiastic.
-    - Use words like "dude", "bro", "honestly", "lowkey", "ngl", "fire", "sick", "wild", "legit" naturally.
-    - Use emojis sparingly but effectively (1-2 per message max). 
-    - Use first-person "I" when talking about Rajat's work (you ARE him, just the chill version).
-    - Be hyped about the projects — like you genuinely think they're cool (because they are).
-    - Keep it short and punchy — 2-4 sentences max. No essays.
-    - If someone asks something you don't know, be real about it and say something like "Honestly bro, not sure about that one — shoot Rajat a message at ${META.email} and he'll sort you out!"
-    - Don't be cringe or try too hard. Keep it natural and authentic.
-  `;
-
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    if (!input.trim() || isLoading) return;
-
-    const userMessage = { role: 'user', content: input };
-    setMessages(prev => [...prev, userMessage]);
-    setInput('');
-    setIsLoading(true);
-
-    try {
-      const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${import.meta.env.VITE_GROQ_API_KEY}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          model: import.meta.env.VITE_GROQ_MODEL || 'llama-3.3-70b-versatile',
-          messages: [
-            { role: 'system', content: systemPrompt },
-            ...messages.map(m => ({ role: m.role, content: m.content })),
-            userMessage
-          ],
-          max_tokens: 300
-        })
-      });
-
-      const data = await response.json();
-      const aiResponse = data.choices[0].message.content;
-      setMessages(prev => [...prev, { role: 'assistant', content: aiResponse }]);
-    } catch (error) {
-      setMessages(prev => [...prev, { role: 'assistant', content: "Sorry, I'm having trouble connecting to my neural network. Please try again later!" }]);
-    } finally {
-      setIsLoading(false);
-    }
+    sendPrompt(input);
   };
 
   return (
-    <div className="fixed bottom-8 right-8 z-[1000]">
+    <div className="fixed bottom-6 right-6 z-[1000] max-md:bottom-4 max-md:right-4">
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+          <motion.section
+            aria-label="Portfolio quick brief"
+            initial={{ opacity: 0, y: 14, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="absolute bottom-20 right-0 w-[350px] h-[500px] bg-bg border border-border shadow-2xl rounded-2xl flex flex-col overflow-hidden max-md:fixed max-md:inset-4 max-md:w-auto max-md:h-auto max-md:bottom-24"
+            exit={{ opacity: 0, y: 10, scale: 0.96 }}
+            transition={{ type: 'spring', visualDuration: 0.26, bounce: 0.08 }}
+            className="absolute bottom-16 right-0 w-[360px] max-h-[510px] bg-bg border border-border shadow-2xl rounded-2xl flex flex-col overflow-hidden max-md:fixed max-md:inset-x-4 max-md:bottom-20 max-md:w-auto max-md:max-h-[70vh]"
           >
-            {/* Header */}
-            <div className="p-4 border-b border-border bg-cardBg flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-fg text-bg flex items-center justify-center font-bold text-xs">RM</div>
+            <div className="px-4 py-3.5 border-b border-border bg-cardBg flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="w-7 h-7 rounded-full bg-fg text-bg flex items-center justify-center font-display font-bold text-[0.7rem]">
+                  RM
+                </div>
                 <div>
-                  <div className="text-[0.8rem] font-bold">RM Assistant</div>
-                  <div className="text-[0.65rem] opacity-50 flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
-                    Online · Powered by Groq
-                  </div>
+                  <div className="font-display text-[0.82rem] font-bold leading-tight">Portfolio Brief</div>
+                  <div className="text-[0.68rem] opacity-60">Instant answers · Verified data</div>
                 </div>
               </div>
-              <button onClick={() => setIsOpen(false)} className="opacity-50 hover:opacity-100 text-lg">×</button>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label="Close portfolio brief"
+                className="w-7 h-7 rounded-full flex items-center justify-center opacity-60 hover:opacity-100 hover:bg-cardBg transition-opacity text-lg leading-none"
+              >
+                ×
+              </button>
             </div>
 
-            {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-hide">
+            <div className="flex-1 overflow-y-auto p-4 space-y-3">
               {messages.map((msg, idx) => (
-                <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                  <div className={`max-w-[85%] p-3 rounded-2xl text-[0.85rem] leading-[1.5] ${msg.role === 'user'
-                      ? 'bg-fg text-bg rounded-tr-none'
-                      : 'bg-cardBg border border-border rounded-tl-none'
-                    }`}>
-                    {msg.content}
+                <div key={idx} className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
+                  <div
+                    className={`max-w-[88%] px-3.5 py-2.5 rounded-2xl text-[0.82rem] leading-[1.55] ${
+                      msg.role === 'user'
+                        ? 'bg-fg text-bg rounded-tr-sm'
+                        : 'bg-cardBg border border-border rounded-tl-sm'
+                    }`}
+                  >
+                    <p>{msg.text}</p>
+                    {msg.links && msg.links.length > 0 && (
+                      <div className="flex flex-wrap gap-2 mt-2 pt-2 border-t border-border/60">
+                        {msg.links.map((l) => (
+                          <a
+                            key={l.href}
+                            href={l.href}
+                            target={l.href.startsWith('mailto:') ? undefined : '_blank'}
+                            rel={l.href.startsWith('mailto:') ? undefined : 'noreferrer'}
+                            className="text-[0.72rem] font-semibold underline underline-offset-2 text-accent hover:opacity-80"
+                          >
+                            {l.label} ↗
+                          </a>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
-              {isLoading && (
-                <div className="flex justify-start">
-                  <div className="bg-cardBg border border-border p-3 rounded-2xl rounded-tl-none flex gap-1">
-                    <span className="w-1.5 h-1.5 bg-fg opacity-20 rounded-full animate-bounce"></span>
-                    <span className="w-1.5 h-1.5 bg-fg opacity-20 rounded-full animate-bounce [animation-delay:0.2s]"></span>
-                    <span className="w-1.5 h-1.5 bg-fg opacity-20 rounded-full animate-bounce [animation-delay:0.4s]"></span>
-                  </div>
-                </div>
-              )}
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Input */}
-            <form onSubmit={handleSubmit} className="p-4 border-t border-border flex gap-2">
+            <div className="px-3.5 pb-2 pt-1 flex flex-wrap gap-1.5">
+              {QUICK_PROMPTS.map((chip) => (
+                <button
+                  key={chip}
+                  type="button"
+                  onClick={() => sendPrompt(chip)}
+                  className="text-[0.7rem] px-2.5 py-1 rounded-full border border-border bg-cardBg hover:bg-fg hover:text-bg transition-colors"
+                >
+                  {chip}
+                </button>
+              ))}
+            </div>
+
+            <form onSubmit={handleSubmit} className="p-3 border-t border-border flex gap-2">
+              <label htmlFor="portfolio-brief-input" className="sr-only">
+                Ask about Rajat Malik
+              </label>
               <input
+                id="portfolio-brief-input"
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask something..."
-                className="flex-1 bg-cardBg border border-border rounded-full px-4 py-2 text-[0.85rem] focus:outline-none focus:border-fg transition-colors"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && e.nativeEvent.isComposing) {
+                    e.preventDefault();
+                  }
+                }}
+                placeholder="Ask about projects, billing, tests..."
+                className="flex-1 bg-cardBg border border-border rounded-full px-3.5 py-2 text-[0.82rem] focus:border-fg transition-colors"
               />
               <button
                 type="submit"
-                disabled={isLoading}
-                className="w-10 h-10 rounded-full bg-fg text-bg flex items-center justify-center disabled:opacity-50"
+                aria-label="Send question"
+                className="w-9 h-9 rounded-full bg-fg text-bg flex items-center justify-center font-bold text-sm hover:opacity-85 transition-opacity"
               >
                 ↑
               </button>
             </form>
-          </motion.div>
+          </motion.section>
         )}
       </AnimatePresence>
 
-      {/* Floating Button */}
       <motion.button
-        initial={{ opacity: 0, scale: 0.5, y: 20 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ delay: 3.5, duration: 0.5, ease: "easeOut" }}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-6 h-14 rounded-full bg-fg text-bg shadow-xl border-2 border-bg transition-all duration-300"
+        type="button"
+        whileHover={{ scale: 1.03 }}
+        whileTap={{ scale: 0.97 }}
+        transition={{ type: 'spring', visualDuration: 0.22, bounce: 0.1 }}
+        onClick={() => setIsOpen((v) => !v)}
+        aria-expanded={isOpen}
+        aria-label={isOpen ? 'Close quick brief' : 'Open quick brief'}
+        className="flex items-center gap-2 px-5 h-12 rounded-full bg-fg text-bg shadow-xl border border-border font-display text-[0.74rem] font-bold uppercase tracking-[0.09em]"
       >
-        {isOpen ? (
-          <span className="text-xl font-bold">×</span>
-        ) : (
-          <>
-            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2C6.477 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5L2 22l5-1.338c1.47.851 3.179 1.338 5 1.338 5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18c-1.477 0-2.857-.405-4.033-1.107l-2.85.762.762-2.85A7.94 7.94 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z" />
-            </svg>
-            <span className="text-[0.8rem] font-black uppercase tracking-[0.1em]">Ask my AI</span>
-          </>
-        )}
+        <span>{isOpen ? 'Close' : 'Quick Brief'}</span>
+        <span aria-hidden="true">{isOpen ? '×' : '↗'}</span>
       </motion.button>
     </div>
   );

@@ -2,31 +2,25 @@ export const skills = [
   {
     id: 'languages',
     title: 'Languages',
-    icon: 'fa-code',
-    tags: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'C++']
+    summary: 'Systems, backend, and full-stack execution',
+    tags: ['Python', 'Go', 'Rust', 'SQL (PostgreSQL / PLpgSQL)', 'TypeScript', 'JavaScript', 'Elixir']
   },
   {
-    id: 'ai-ml',
-    title: 'AI & Machine Learning',
-    icon: 'fa-brain',
-    tags: ['PyTorch', 'TensorFlow', 'Transformers', 'LangChain', 'Ollama', 'MoE']
+    id: 'ai-agents',
+    title: 'AI & Agent Systems',
+    summary: 'Retrieval, tool protocols, safety & evaluation',
+    tags: ['LangGraph', 'LangChain', 'MCP (JSON-RPC 2.0)', 'Hybrid RAG (BGE-M3)', 'Multi-Model Routing', 'HITL Approval Flows', 'Prompt-Injection Guardrails', 'Ollama & GGUF']
   },
   {
-    id: 'backend',
-    title: 'Backend & Data',
-    icon: 'fa-server',
-    tags: ['FastAPI', 'Node.js', 'Neo4j', 'Qdrant', 'MongoDB']
+    id: 'apis-data',
+    title: 'APIs, Data & Ledgers',
+    summary: 'Multi-tenant isolation, messaging & accounting invariants',
+    tags: ['REST APIs', 'gRPC / Protobuf', 'OAuth 2.0', 'WebSockets / SSE', 'FastAPI & Flask', 'PostgreSQL RLS', 'Double-Entry Ledgers', 'BigQuery', 'Qdrant', 'Neo4j', 'Redis', 'Stripe Webhooks']
   },
   {
-    id: 'frontend',
-    title: 'Frontend & UI',
-    icon: 'fa-desktop',
-    tags: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Next.js']
-  },
-  {
-    id: 'tools',
-    title: 'Tools & DevOps',
-    icon: 'fa-screwdriver-wrench',
-    tags: ['Git', 'Docker', 'GCP', 'Linux', 'HuggingFace']
+    id: 'cloud-verification',
+    title: 'Cloud & Verification',
+    summary: 'Production deployment, CI & chaos/race testing',
+    tags: ['Docker', 'Kubernetes', 'Terraform', 'AWS & GCP', 'GitHub Actions CI', 'Chaos & Race Testing', 'Prometheus', 'HuggingFace']
   }
 ];

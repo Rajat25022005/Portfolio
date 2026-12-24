@@ -1,55 +1,79 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
+import { Link } from 'react-router-dom';
 import { skills } from '../data/skills';
+import ScrollReveal from '../components/ScrollReveal';
 
 const Expertise = () => {
   return (
-    <div className="min-h-screen">
-      <div className="px-[2.5rem] pt-[5rem] pb-[4rem] border-b border-border max-md:px-[1.2rem] max-md:pt-[3rem]">
-        <h1 className="font-display text-[clamp(3rem,8vw,7rem)] font-extrabold leading-[0.93] tracking-[-0.04em] mb-[1.5rem]">
-          My<br /><em className="italic font-[Georgia,serif] font-normal">Expertise</em>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
+      className="min-h-screen"
+    >
+      <div className="px-[2.5rem] pt-[4.5rem] pb-[3.5rem] border-b border-border max-md:px-[1.2rem] max-md:pt-[3rem]">
+        <h1 className="font-display text-[clamp(2.8rem,7.2vw,6rem)] font-extrabold leading-[0.95] tracking-[-0.04em] mb-[1.2rem]">
+          Technical <em className="italic font-[Georgia,serif] font-normal">Expertise</em>
         </h1>
-        <p className="text-[0.95rem] leading-[1.7] opacity-80 max-w-[400px]">
-          A breakdown of the technologies, frameworks, and domains I specialize in to build autonomous intelligence.
+        <p className="text-[0.95rem] leading-[1.7] opacity-75 max-w-[520px]">
+          Languages, agent frameworks, multi-tenant data stores, and verification tools used across my production systems and internship work.
         </p>
       </div>
 
       <div className="grid grid-cols-1 border-b border-border">
         {skills.map((skill, index) => (
-          <div
+          <ScrollReveal
             key={skill.id}
+            delay={index * 0.05}
             className="grid grid-cols-[1fr_2fr] border-b border-border last:border-b-0 max-md:grid-cols-1"
           >
-            <div className="p-[3rem_2.5rem] border-r border-border max-md:border-r-0 max-md:border-b max-md:p-[2rem_1.2rem]">
-              <div className="text-[0.75rem] tracking-[0.1em] uppercase opacity-40 mb-[1rem]">0{index + 1}</div>
-              <h2 className="text-[2rem] font-bold tracking-[-0.03em] leading-none mb-[1rem]">
+            <div className="p-[2.6rem_2.5rem] border-r border-border max-md:border-r-0 max-md:border-b max-md:p-[1.8rem_1.2rem]">
+              <div className="font-mono text-[0.72rem] tracking-[0.12em] uppercase opacity-50 mb-3">
+                0{index + 1}
+              </div>
+              <h2 className="font-display text-[1.75rem] font-bold tracking-[-0.03em] leading-tight mb-2">
                 {skill.title}
               </h2>
+              <p className="text-[0.86rem] opacity-70 leading-[1.6]">{skill.summary}</p>
             </div>
-            <div className="p-[3rem_2.5rem] flex flex-wrap gap-[1rem] items-center max-md:p-[2rem_1.2rem]">
-              {skill.tags.map(tag => (
+            <div className="p-[2.6rem_2.5rem] flex flex-wrap gap-2.5 items-center content-center max-md:p-[1.8rem_1.2rem]">
+              {skill.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-[1.5rem] py-[0.7rem] border border-border rounded-full text-[0.85rem] font-bold tracking-[0.02em] hover:bg-fg hover:text-bg transition-colors duration-200"
+                  className="px-4 py-2 border border-border rounded-full text-[0.82rem] font-medium tracking-[0.01em] bg-cardBg hover:bg-fg hover:text-bg transition-colors duration-200"
                 >
                   {tag}
                 </span>
               ))}
             </div>
-          </div>
+          </ScrollReveal>
         ))}
       </div>
 
-      {/* CTA SECTION */}
-      <section className="p-[6rem_2.5rem] text-center">
-        <div className="text-[clamp(2rem,5vw,4.5rem)] font-extrabold tracking-[-0.04em] leading-[0.95] mb-[2.5rem]">
-          Ready to build something<br /><em className="italic font-[Georgia,serif] font-normal">extraordinary?</em>
+      <section className="py-[5rem] px-[2.5rem] max-md:px-[1.2rem] text-center border-b border-border">
+        <h2 className="font-display text-[clamp(2rem,5vw,4rem)] font-extrabold tracking-[-0.04em] leading-[0.98] mb-6">
+          Want to see these systems <em className="italic font-[Georgia,serif] font-normal">in action?</em>
+        </h2>
+        <div className="flex justify-center gap-3 flex-wrap">
+          <Link
+            to="/projects"
+            className="inline-flex items-center gap-2 bg-fg text-bg font-display text-[0.82rem] font-bold uppercase tracking-[0.06em] py-[0.85rem] px-[1.8rem] rounded-full hover:opacity-90 transition-opacity"
+          >
+            <span>Browse projects</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-2 border border-border text-fg font-display text-[0.82rem] font-bold uppercase tracking-[0.06em] py-[0.85rem] px-[1.8rem] rounded-full hover:bg-fg hover:text-bg transition-colors"
+          >
+            <span>Get in touch</span>
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
-        <a href="/#/contact" className="inline-flex items-center gap-[0.6rem] bg-fg text-bg font-display text-[0.85rem] font-bold tracking-[0.04em] p-[0.9rem_2.2rem] rounded-full border-none cursor-pointer transition-all duration-200 hover:opacity-85 hover:scale-105 after:content-['→']">
-          Get in touch
-        </a>
       </section>
-    </div>
+    </motion.div>
   );
 };
 

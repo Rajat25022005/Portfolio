@@ -1,49 +1,39 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { SOCIAL_LINKS } from '../data/constants';
+import { SOCIAL_LINKS, NAV_LINKS, META } from '../data/constants';
 
 const Footer = () => {
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      window.location.hash = '/';
-      setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-    }
-  };
-
   return (
-    <footer className="py-[3rem] px-[2.5rem] grid grid-cols-[1fr_auto_1fr] items-center gap-[2rem] max-md:grid-cols-1 max-md:text-center">
-      <div className="text-[0.9rem] font-bold">
+    <footer className="pt-[3rem] pb-[5.5rem] px-[2.5rem] grid grid-cols-[1fr_auto_1fr] items-center gap-[2rem] max-md:grid-cols-1 max-md:text-center max-md:px-[1.2rem]">
+      <div className="font-display text-[0.95rem] font-bold">
         Rajat <em className="italic font-[Georgia,serif] font-normal">Malik</em>
       </div>
-      <div className="flex gap-[2rem] text-[0.75rem] tracking-[0.08em] uppercase opacity-70 justify-center max-md:justify-center">
-        <Link to="/" className="hover:opacity-100 transition-opacity">Home</Link>
-        <Link to="/projects" className="hover:opacity-100 transition-opacity">Work</Link>
-        <Link to="/expertise" className="hover:opacity-100 transition-opacity">Expertise</Link>
-        <button onClick={() => scrollToSection('about')} className="hover:opacity-100 transition-opacity uppercase tracking-[0.08em]">About</button>
-        <Link to="/contact" className="hover:opacity-100 transition-opacity">Contact</Link>
+
+      <div className="flex gap-[1.8rem] text-[0.74rem] tracking-[0.09em] uppercase opacity-70 justify-center flex-wrap">
+        {NAV_LINKS.map((item) => (
+          <Link key={item.id} to={item.path} className="hover:opacity-100 transition-opacity">
+            {item.label}
+          </Link>
+        ))}
       </div>
-      <div className="flex gap-[1.5rem] justify-end text-[0.75rem] tracking-[0.08em] uppercase opacity-70 max-md:justify-center">
-        {SOCIAL_LINKS.filter(l => l.id !== 'email').map(link => (
+
+      <div className="flex gap-[1.4rem] justify-end text-[0.74rem] tracking-[0.09em] uppercase opacity-70 max-md:justify-center flex-wrap">
+        {SOCIAL_LINKS.filter((l) => l.id !== 'email').map((link) => (
           <a
             key={link.id}
             href={link.url}
             target="_blank"
             rel="noreferrer"
-            className="hover:opacity-100 transition-opacity capitalize"
+            className="hover:opacity-100 transition-opacity"
           >
-            {link.id}
+            {link.label}
           </a>
         ))}
       </div>
-      <div className="col-span-full border-t border-border pt-[1.5rem] text-[0.73rem] opacity-30 flex justify-between max-md:flex-col max-md:gap-[0.5rem] max-md:text-center">
-        <span>© {new Date().getFullYear()} Rajat Malik</span>
-        <span>Chandigarh, India</span>
+
+      <div className="col-span-full border-t border-border pt-[1.4rem] text-[0.74rem] opacity-50 flex justify-between max-md:flex-col max-md:gap-[0.4rem] max-md:text-center">
+        <span>© {new Date().getFullYear()} {META.name}</span>
+        <span>{META.location}</span>
       </div>
     </footer>
   );
