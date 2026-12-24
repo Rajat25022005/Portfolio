@@ -197,3 +197,37 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+/* Circular Light-Wave View Transition originating from HangingLamp */
+:root.theme-rippling,
+:root.theme-rippling body,
+:root.theme-rippling .glass-card,
+:root.theme-rippling .orbit-card {
+  transition: none !important;
+}
+
+::view-transition-group(root) {
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

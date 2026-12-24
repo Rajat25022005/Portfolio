@@ -1,11 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { motion } from 'motion/react';
+import { Link } from 'react-router-dom';
 import { projects } from '../data/projects';
 import { skills } from '../data/skills';
 import { experience } from '../data/experience';
 import { META } from '../data/constants';
+import { getProjectTheme } from '../data/projectThemes';
 import HeroShaderCanvas from '../components/HeroShaderCanvas';
+import HangingLamp from '../components/HangingLamp';
 import LiquidGlassButton from '../components/LiquidGlassButton';
+import OrbitShowcase from '../components/OrbitShowcase';
+import OrbitProjectCard from '../components/OrbitProjectCard';
+import ProjectDetailDialog from '../components/ProjectDetailDialog';
 
 const VERIFIED_STATS = [
   { value: '3 / 3', label: 'Flagship repos passing CI' },
@@ -14,16 +20,9 @@ const VERIFIED_STATS = [
   { value: '6 mo', label: 'Production AI internship' },
 ];
 
-// Rajat's signature 4 editorial project color washes
-const PROJECT_THEMES = [
-  { wash: 'rgba(83, 74, 183, 0.22)', dot: '#7c74d6' },   // Indigo
-  { wash: 'rgba(29, 158, 117, 0.20)', dot: '#2bbd8e' },  // Emerald
-  { wash: 'rgba(216, 90, 48, 0.20)', dot: '#e4744e' },   // Terracotta
-  { wash: 'rgba(136, 135, 128, 0.20)', dot: '#a8a69e' }, // Warm Stone
-];
-
 const Home = () => {
   const [shaderPaused, setShaderPaused] = useState(false);
+  const [selected, setSelected] = useState(null);
 
   useEffect(() => {
     if (window.location.hash) {
@@ -31,6 +30,32 @@ const Home = () => {
       const el = document.getElementById(id);
       if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
+  }, []);
+
+  const featuredOrbitItems = useMemo(
+    () =>
+      projects
+        .filter((p) => p.featured)
+        .map((project, idx) => {
+          const theme = getProjectTheme(idx);
+          return {
+            id: String(project.id),
+            title: project.title,
+            subtitle: project.category,
+            project,
+            theme,
+            content: <OrbitProjectCard project={project} />,
+          };
+        }),
+    []
+  );
+
+  const handleSelect = useCallback((item) => {
+    setSelected({ project: item.project, theme: item.theme });
+  }, []);
+
+  const handleClose = useCallback(() => {
+    setSelected(null);
   }, []);
 
   return (
@@ -45,7 +70,8 @@ const Home = () => {
         <HeroShaderCanvas paused={shaderPaused} />
 
         <div className="relative z-10 max-w-[1160px] w-full mx-auto px-6 md:px-10 pt-36 md:pt-44 pb-20 flex-1 flex flex-col justify-between gap-12">
-          <div className="max-w-[820px]">
+          <HangingLamp />
+          <div className="max-w-[740px]">
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -72,7 +98,7 @@ const Home = () => {
               transition={{ duration: 0.48, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-wrap items-center gap-3.5"
             >
-              <LiquidGlassButton to="/projects" variant="primary" size="lg">
+              <LiquidGlassButton to="/projects" variant="primary" size="lg" magnetic>
                 <span>Explore work</span>
                 <span aria-hidden="true">→</span>
               </LiquidGlassButton>
@@ -83,6 +109,7 @@ const Home = () => {
                 rel="noreferrer"
                 variant="glass"
                 size="lg"
+                magnetic
               >
                 <span>Live: Nexus AI</span>
                 <span aria-hidden="true">↗</span>
@@ -121,99 +148,30 @@ const Home = () => {
         </div>
       </section>
 
-      {/* SCREEN 2: SELECTED SYSTEMS */}
-      <section className="py-24 md:py-32">
-        <div className="max-w-[1160px] mx-auto px-6 md:px-10">
-          <div className="flex items-end justify-between gap-6 flex-wrap mb-12">
-            <div>
-              <h2 className="font-display text-[clamp(2rem,4vw,3.1rem)] font-bold tracking-[-0.035em] leading-[1.08]">
-                Selected Systems
-              </h2>
-              <p className="text-[0.96rem] text-fg2 mt-2.5 max-w-[52ch]">
-                Multi-tenant backends, agent runtimes, and verification suites with public code and live CI.
-              </p>
-            </div>
-            <LiquidGlassButton to="/projects" variant="glass" size="md">
-              <span>All projects ({projects.length})</span>
-              <span aria-hidden="true">→</span>
-            </LiquidGlassButton>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {projects.slice(0, 4).map((project, idx) => {
-              const palette = PROJECT_THEMES[idx % PROJECT_THEMES.length];
-              return (
-                <motion.article
-                  key={project.id}
-                  whileHover={{ y: -2 }}
-                  transition={{ type: 'spring', visualDuration: 0.24, bounce: 0.08 }}
-                  style={{
-                    backgroundImage: `linear-gradient(135deg, ${palette.wash} 0%, rgba(0, 0, 0, 0) 68%)`,
-                  }}
-                  className="glass-card rounded-3xl p-8 md:p-9 flex flex-col justify-between gap-7"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-3 mb-5">
-                      <span className="inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-fg2">
-                        <span
-                          aria-hidden="true"
-                          className="w-2 h-2 rounded-full"
-                          style={{ backgroundColor: palette.dot }}
-                        />
-                        {project.category}
-                      </span>
-                      <div className="flex items-center gap-2">
-                        {project.links.live && (
-                          <LiquidGlassButton
-                            href={project.links.live}
-                            target="_blank"
-                            rel="noreferrer"
-                            variant="primary"
-                            size="sm"
-                          >
-                            <span>Live</span>
-                            <span aria-hidden="true">↗</span>
-                          </LiquidGlassButton>
-                        )}
-                        {project.links.github && (
-                          <LiquidGlassButton
-                            href={project.links.github}
-                            target="_blank"
-                            rel="noreferrer"
-                            variant="glass"
-                            size="sm"
-                          >
-                            <span>Code</span>
-                            <span aria-hidden="true">↗</span>
-                          </LiquidGlassButton>
-                        )}
-                      </div>
-                    </div>
-
-                    <h3 className="font-display text-[1.5rem] font-bold tracking-[-0.025em] mb-3 leading-snug">
-                      {project.title}
-                    </h3>
-                    <p className="text-[0.92rem] leading-[1.68] text-fg2">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.slice(0, 5).map((tag) => (
-                      <span
-                        key={tag}
-                        className="font-mono text-[0.7rem] px-3 py-1 rounded-full border border-border text-fg2"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </motion.article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* SCREEN 2: SELECTED SYSTEMS — 60FPS 3D ORBIT SHOWCASE */}
+      <OrbitShowcase
+        variant="section"
+        headingAs="h2"
+        ariaLabel="Selected Systems orbit showcase"
+        eyebrow={`SELECTED SYSTEMS · 0${featuredOrbitItems.length}`}
+        heading={
+          <>
+            Selected{' '}
+            <span className="font-serif italic font-normal opacity-90">
+              Works
+            </span>
+          </>
+        }
+        description="Multi-tenant backends, agent runtimes, and verification suites. Drag or click any card to inspect."
+        items={featuredOrbitItems}
+        onSelect={handleSelect}
+        footerAction={
+          <Link to="/projects" className="orbit-ctrl-btn">
+            <span>All {projects.length} projects</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        }
+      />
 
       {/* SCREEN 3: EXPERIENCE & STACK */}
       <section id="experience" className="py-20 md:py-28">
@@ -285,7 +243,7 @@ const Home = () => {
               Available for 6-month Forward Deployed, AI Systems, or Backend internships starting Jan 2027 in Bengaluru and client sites.
             </p>
             <div className="flex items-center justify-center gap-3.5 flex-wrap">
-              <LiquidGlassButton to="/contact" variant="primary" size="lg">
+              <LiquidGlassButton to="/contact" variant="primary" size="lg" magnetic>
                 <span>Start a conversation</span>
                 <span aria-hidden="true">→</span>
               </LiquidGlassButton>
@@ -295,6 +253,7 @@ const Home = () => {
                 rel="noreferrer"
                 variant="glass"
                 size="lg"
+                magnetic
               >
                 <span>GitHub</span>
                 <span aria-hidden="true">↗</span>
@@ -303,6 +262,12 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      <ProjectDetailDialog
+        project={selected?.project ?? null}
+        theme={selected?.theme ?? null}
+        onClose={handleClose}
+      />
     </motion.div>
   );
 };

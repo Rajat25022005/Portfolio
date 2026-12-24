@@ -1,8 +1,9 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { motion, useMotionValue, useSpring } from 'motion/react';
 import { Link } from 'react-router-dom';
 
 const SPRING = { type: 'spring', visualDuration: 0.24, bounce: 0.1 };
+const MAGNETIC_SPRING = { stiffness: 260, damping: 20, mass: 0.45 };
 
 const SIZE_CLASSES = {
   sm: 'px-3.5 py-1.5 text-[0.74rem] min-h-[34px]',
@@ -18,6 +19,7 @@ const LiquidGlassButton = ({
   type = 'button',
   variant = 'glass',
   size = 'md',
+  magnetic = false,
   className = '',
   target,
   rel,
@@ -27,12 +29,35 @@ const LiquidGlassButton = ({
   role,
   disabled,
 }) => {
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const magX = useSpring(rawX, MAGNETIC_SPRING);
+  const magY = useSpring(rawY, MAGNETIC_SPRING);
+
   const handlePointerMove = (e) => {
     const el = e.currentTarget;
     const rect = el.getBoundingClientRect();
-    el.style.setProperty('--gx', `${e.clientX - rect.left}px`);
-    el.style.setProperty('--gy', `${e.clientY - rect.top}px`);
+    const localX = e.clientX - rect.left;
+    const localY = e.clientY - rect.top;
+    el.style.setProperty('--gx', `${localX}px`);
+    el.style.setProperty('--gy', `${localY}px`);
+
+    if (magnetic && !disabled && rect.width > 0 && rect.height > 0) {
+      const nx = (localX / rect.width - 0.5) * 2;
+      const ny = (localY / rect.height - 0.5) * 2;
+      rawX.set(nx * 4.5);
+      rawY.set(ny * 3.5);
+    }
   };
+
+  const handlePointerLeave = () => {
+    if (magnetic) {
+      rawX.set(0);
+      rawY.set(0);
+    }
+  };
+
+  const magneticStyle = magnetic ? { x: magX, y: magY } : undefined;
 
   const baseClass = `glass-bubble inline-flex items-center justify-center gap-2 font-display font-semibold tracking-[-0.01em] select-none cursor-pointer ${
     variant === 'primary' ? 'glass-bubble-primary' : ''
@@ -40,10 +65,13 @@ const LiquidGlassButton = ({
 
   const content = <span className="relative z-10 inline-flex items-center gap-2">{children}</span>;
 
+  const hoverMotion = magnetic ? { scale: 1.025 } : { scale: 1.025, y: -1.5 };
+
   if (to) {
     return (
       <motion.div
-        whileHover={{ scale: 1.025, y: -1.5 }}
+        style={magneticStyle}
+        whileHover={hoverMotion}
         whileTap={{ scale: 0.965 }}
         transition={SPRING}
         className="inline-flex"
@@ -52,6 +80,7 @@ const LiquidGlassButton = ({
           to={to}
           onClick={onClick}
           onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
           aria-label={ariaLabel}
           className={baseClass}
         >
@@ -69,7 +98,9 @@ const LiquidGlassButton = ({
         rel={rel}
         onClick={onClick}
         onPointerMove={handlePointerMove}
-        whileHover={{ scale: 1.025, y: -1.5 }}
+        onPointerLeave={handlePointerLeave}
+        style={magneticStyle}
+        whileHover={hoverMotion}
         whileTap={{ scale: 0.965 }}
         transition={SPRING}
         aria-label={ariaLabel}
@@ -86,7 +117,9 @@ const LiquidGlassButton = ({
       disabled={disabled}
       onClick={onClick}
       onPointerMove={handlePointerMove}
-      whileHover={disabled ? undefined : { scale: 1.025, y: -1.5 }}
+      onPointerLeave={handlePointerLeave}
+      style={magneticStyle}
+      whileHover={disabled ? undefined : hoverMotion}
       whileTap={disabled ? undefined : { scale: 0.965 }}
       transition={SPRING}
       aria-label={ariaLabel}

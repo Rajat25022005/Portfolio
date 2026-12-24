@@ -9,8 +9,7 @@ void main() {
 }
 `;
 
-// Ported from Figma "Moving gradient" shader (id: 92e3865a-cafa-46dd-bafc-81fac7478aaf):
-// Restrained monochrome graphite/obsidian silk in dark mode & warm alabaster linen in light mode.
+// Lightweight 60fps monochrome graphite/obsidian silk (dark) and warm alabaster linen (light).
 const FRAGMENT_SHADER = `
 precision highp float;
 
@@ -172,7 +171,6 @@ void main() {
   float morphTime = uTime * 0.95;
   float field = heightAt(uv, morphTime);
 
-  // Subtle architectural satin light across sculpted folds (no neon glow)
   float eps = 0.018;
   float hx = heightAt(uv + vec2(eps, 0.0), morphTime);
   float hy = heightAt(uv + vec2(0.0, eps), morphTime);
@@ -216,7 +214,6 @@ void main() {
 
   vec3 color = mix(darkLit, lightLit, uThemeMix);
 
-  // Ultra-subtle film grain to eliminate gradient banding and keep organic tactile feel
   float grain = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.012;
 
   float radial = length((vUv - vec2(0.70, 0.50)) * vec2(0.95, 1.15));
@@ -243,10 +240,14 @@ function compileShader(gl, type, source) {
 const HeroShaderCanvas = ({ paused = false }) => {
   const canvasRef = useRef(null);
   const pausedRef = useRef(paused);
+  const resumeLoopRef = useRef(null);
   const [fallback, setFallback] = useState(false);
 
   useEffect(() => {
     pausedRef.current = paused;
+    if (!paused && resumeLoopRef.current) {
+      resumeLoopRef.current();
+    }
   }, [paused]);
 
   useEffect(() => {
@@ -259,7 +260,7 @@ const HeroShaderCanvas = ({ paused = false }) => {
       depth: false,
       stencil: false,
       powerPreference: 'high-performance',
-      preserveDrawingBuffer: false,
+      preserveDrawingBuffer: true,
     });
 
     if (!gl) {
@@ -312,7 +313,7 @@ const HeroShaderCanvas = ({ paused = false }) => {
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       const w = Math.max(1, Math.floor(rect.width * dpr));
       const h = Math.max(1, Math.floor(rect.height * dpr));
       if (canvas.width !== w || canvas.height !== h) {
@@ -362,6 +363,7 @@ const HeroShaderCanvas = ({ paused = false }) => {
         rafId = requestAnimationFrame(tick);
       }
     };
+    resumeLoopRef.current = startLoop;
 
     const onPointerMove = (e) => {
       const rect = canvas.getBoundingClientRect();
@@ -374,8 +376,16 @@ const HeroShaderCanvas = ({ paused = false }) => {
     };
 
     const onThemeChange = (e) => {
-      targetTheme = e.detail === 'light' ? 1 : 0;
-      startLoop();
+      const detail = e.detail;
+      const nextTheme = typeof detail === 'string' ? detail : detail?.theme;
+      const immediate = typeof detail === 'object' && detail?.immediate;
+      targetTheme = nextTheme === 'light' ? 1 : 0;
+      if (immediate) {
+        curTheme = targetTheme;
+        drawFrame();
+      } else {
+        startLoop();
+      }
     };
 
     const onVisibility = () => {
@@ -408,6 +418,7 @@ const HeroShaderCanvas = ({ paused = false }) => {
     }
 
     return () => {
+      resumeLoopRef.current = null;
       if (rafId) cancelAnimationFrame(rafId);
       observer.disconnect();
       ro.disconnect();
@@ -419,7 +430,7 @@ const HeroShaderCanvas = ({ paused = false }) => {
       gl.deleteShader(vs);
       gl.deleteShader(fs);
     };
-  }, [paused]);
+  }, []);
 
   if (fallback) {
     return (

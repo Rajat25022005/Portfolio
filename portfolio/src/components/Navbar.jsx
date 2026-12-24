@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
 import { useTheme } from '../hooks/useTheme';
 import { NAV_LINKS } from '../data/constants';
 import LiquidGlassButton from './LiquidGlassButton';
@@ -10,12 +10,19 @@ const Navbar = () => {
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
   return (
     <header className="fixed top-0 inset-x-0 z-[100] pointer-events-none">
       <div className="max-w-[1160px] mx-auto px-6 md:px-10 pt-4">
         <nav
           aria-label="Primary navigation"
-          className="pointer-events-auto glass-dock rounded-full px-4 md:px-5 py-2 flex items-center justify-between gap-4"
+          className="relative overflow-hidden pointer-events-auto glass-dock rounded-full px-4 md:px-5 py-2 flex items-center justify-between gap-4"
         >
           <Link
             to="/"
@@ -76,6 +83,13 @@ const Navbar = () => {
               <span className="relative z-10 text-sm font-bold">{mobileOpen ? '×' : '≡'}</span>
             </button>
           </div>
+
+          {/* Razor-thin scroll progress hairline tucked inside bottom rim of glass dock */}
+          <motion.span
+            aria-hidden="true"
+            style={{ scaleX, transformOrigin: '0% 50%' }}
+            className="pointer-events-none absolute bottom-0 inset-x-5 h-[1.5px] rounded-full bg-fg opacity-45"
+          />
         </nav>
 
         <AnimatePresence initial={false}>

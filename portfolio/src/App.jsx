@@ -1,6 +1,7 @@
 import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'motion/react';
 import { useEffect } from 'react';
+import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ChatBot from './components/ChatBot';
@@ -36,19 +37,21 @@ function AnimatedRoutes() {
 
 function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <Router>
-        <ScrollToTop />
-        <div className="flex flex-col min-h-screen bg-bg text-fg">
-          <Navbar />
-          <main className="flex-grow">
-            <AnimatedRoutes />
-          </main>
-          <Footer />
-          <ChatBot />
-        </div>
-      </Router>
-    </MotionConfig>
+    <ThemeProvider>
+      <MotionConfig reducedMotion="user">
+        <Router>
+          <ScrollToTop />
+          <div className="flex flex-col min-h-screen bg-bg text-fg">
+            <Navbar />
+            <main className="flex-grow">
+              <AnimatedRoutes />
+            </main>
+            <Footer />
+            <ChatBot />
+          </div>
+        </Router>
+      </MotionConfig>
+    </ThemeProvider>
   );
 }
 
