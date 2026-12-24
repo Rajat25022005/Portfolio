@@ -244,7 +244,7 @@ const ChatBot = () => {
                     {CHAT_API_URL ? 'Portfolio AI' : 'Portfolio Brief'}
                   </div>
                   <div className="text-[0.7rem] text-fg2">
-                    {CHAT_API_URL ? 'Llama 3.3 70B · Secure proxy' : 'Instant answers · Verified data'}
+                    {CHAT_API_URL ? 'Live AI · Secure proxy' : 'Instant answers · Verified data'}
                   </div>
                 </div>
               </div>

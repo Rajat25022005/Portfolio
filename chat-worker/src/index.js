@@ -135,7 +135,7 @@ export default {
         {
           ok: true,
           service: 'rajat-portfolio-chat',
-          model: env.GROQ_MODEL || 'llama-3.3-70b-versatile',
+          model: env.GROQ_MODEL || 'qwen/qwen3.8-27b',
           configured: Boolean(env.GROQ_API_KEY),
         },
         200,
@@ -199,42 +199,55 @@ export default {
       return jsonResponse({ error: 'A user message is required' }, 400, corsHeaders);
     }
 
-    const model = env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+    const primaryModel = env.GROQ_MODEL || 'qwen/qwen3.8-27b';
+    const fallbackModel = env.GROQ_FALLBACK_MODEL || 'openai/gpt-oss-20b';
+    const modelsToTry =
+      fallbackModel && fallbackModel !== primaryModel
+        ? [primaryModel, fallbackModel]
+        : [primaryModel];
+
+    let lastStatus = 502;
 
     try {
-      const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${env.GROQ_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model,
-          messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...safeMessages],
-          temperature: 0.35,
-          max_tokens: 320,
-        }),
-      });
+      for (const model of modelsToTry) {
+        const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${env.GROQ_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            model,
+            messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...safeMessages],
+            temperature: 0.35,
+            max_tokens: 450,
+          }),
+        });
 
-      if (!groqRes.ok) {
-        return jsonResponse(
-          { error: 'Upstream AI provider error', status: groqRes.status },
-          502,
-          corsHeaders
+        if (!groqRes.ok) {
+          lastStatus = groqRes.status;
+          continue;
+        }
+
+        const data = await groqRes.json();
+        const reply = data?.choices?.[0]?.message?.content?.trim();
+        if (!reply) {
+          lastStatus = 502;
+          continue;
+        }
+
+        const links = extractRelevantLinks(
+          `${safeMessages[safeMessages.length - 1].content} ${reply}`
         );
+
+        return jsonResponse({ reply, model, links }, 200, corsHeaders);
       }
 
-      const data = await groqRes.json();
-      const reply = data?.choices?.[0]?.message?.content?.trim();
-      if (!reply) {
-        return jsonResponse({ error: 'Empty AI response' }, 502, corsHeaders);
-      }
-
-      const links = extractRelevantLinks(
-        `${safeMessages[safeMessages.length - 1].content} ${reply}`
+      return jsonResponse(
+        { error: 'Upstream AI provider error', status: lastStatus },
+        502,
+        corsHeaders
       );
-
-      return jsonResponse({ reply, model, links }, 200, corsHeaders);
     } catch {
       return jsonResponse({ error: 'Failed to reach AI provider' }, 502, corsHeaders);
     }

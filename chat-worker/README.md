@@ -1,6 +1,6 @@
 # Portfolio AI Chat Proxy (Cloudflare Worker)
 
-Secure, zero-cost Cloudflare Worker proxy for the portfolio AI chatbox using Groq (`llama-3.3-70b-versatile`), with:
+Secure, zero-cost Cloudflare Worker proxy for the portfolio AI chatbox using Groq (`qwen/qwen3.8-27b` with automatic fallback to `openai/gpt-oss-20b`), with:
 - Server-side `GROQ_API_KEY` secret (never exposed in frontend JavaScript)
 - Strict `Origin` CORS allowlist (`rajatmalik.online`, Firebase preview URLs, local dev)
 - Per-IP rate limiting (15 requests / minute)
